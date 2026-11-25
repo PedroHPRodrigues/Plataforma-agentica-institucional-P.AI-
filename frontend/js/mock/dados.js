@@ -8,12 +8,12 @@ export const SENHA_DEMO = "plataforma123";
 // ---------- Usuários (um por perfil, nas duas áreas) ----------
 // carteira: clientes que um Colaborador (N1 na camada 2) pode consultar.
 export const USUARIOS = [
-  { id: "u-ana", nome: "Ana Ribeiro", email: "ana@agentica.dev", perfil: "AdminGlobal", area: "Financeiro", areas_extras: [], carteira: [] },
-  { id: "u-bruno", nome: "Bruno Martins", email: "bruno@agentica.dev", perfil: "Supervisor", area: "AtendimentoCliente", areas_extras: [], carteira: [] },
-  { id: "u-fernanda", nome: "Fernanda Costa", email: "fernanda@agentica.dev", perfil: "Supervisor", area: "Financeiro", areas_extras: [], carteira: [] },
-  { id: "u-carla", nome: "Carla Souza", email: "carla@agentica.dev", perfil: "Colaborador", area: "AtendimentoCliente", areas_extras: [], carteira: ["CLI-0001", "CLI-0002", "CLI-0003"] },
-  { id: "u-diego", nome: "Diego Alves", email: "diego@agentica.dev", perfil: "Colaborador", area: "Financeiro", areas_extras: [], carteira: ["CLI-0004", "CLI-0005", "CLI-0007"] },
-  { id: "u-gabriela", nome: "Gabriela Lima", email: "gabriela@agentica.dev", perfil: "GestorDeAcessos", area: "AtendimentoCliente", areas_extras: [], carteira: [] },
+  { id: "u-ana", nome: "Ana Ribeiro", email: "ana@agentica.test", perfil: "AdminGlobal", area: "Financeiro", areas_extras: [], carteira: [] },
+  { id: "u-bruno", nome: "Bruno Martins", email: "bruno@agentica.test", perfil: "Supervisor", area: "AtendimentoCliente", areas_extras: [], carteira: [] },
+  { id: "u-fernanda", nome: "Fernanda Costa", email: "fernanda@agentica.test", perfil: "Supervisor", area: "Financeiro", areas_extras: [], carteira: [] },
+  { id: "u-carla", nome: "Carla Souza", email: "carla@agentica.test", perfil: "Colaborador", area: "AtendimentoCliente", areas_extras: [], carteira: ["CLI-0001", "CLI-0002", "CLI-0003"] },
+  { id: "u-diego", nome: "Diego Alves", email: "diego@agentica.test", perfil: "Colaborador", area: "Financeiro", areas_extras: [], carteira: ["CLI-0004", "CLI-0005", "CLI-0007"] },
+  { id: "u-gabriela", nome: "Gabriela Lima", email: "gabriela@agentica.test", perfil: "GestorDeAcessos", area: "AtendimentoCliente", areas_extras: [], carteira: [] },
 ];
 
 // Limite mensal simulado por pessoa (regra da PO, a confirmar): aviso em 80%.
