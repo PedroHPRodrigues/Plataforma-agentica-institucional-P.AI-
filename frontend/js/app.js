@@ -25,6 +25,7 @@ import { icone, logoMarca, logoTexto } from "./icones.js";
 import { abrirDialogo } from "./telas/dialogo.js";
 import { medidorGasto, avisoDeLimite, linhaDeTema } from "./telas/componentes.js";
 import { aplicarTema } from "./tema.js";
+import { mostrarFaixaDeDemonstracao } from "./faixa.js";
 import { telaLogin } from "./telas/login.js";
 import { telaPainel } from "./telas/painel.js";
 import { telaChat } from "./telas/chat.js";
@@ -305,4 +306,5 @@ document.addEventListener("focusin", (evento) => {
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape" && fecharMenuMais()) document.querySelector(".mais-botao")?.focus();
 });
+if (CONFIG.MOCK) mostrarFaixaDeDemonstracao();
 roteador();
