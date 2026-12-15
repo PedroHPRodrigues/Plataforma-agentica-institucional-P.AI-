@@ -337,7 +337,7 @@ def test_gestor_inicial_usa_o_email_do_env(monkeypatch):
     apoio.mundo()
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
-    monkeypatch.setattr(configuracao, "gestor_inicial_email", " Gestora@Plataforma Agêntica.test ")
+    monkeypatch.setattr(configuracao, "gestor_inicial_email", " Gestora@Agentica.test ")
     with SessaoLocal() as sessao:
         semear(sessao, SENHA)
         assert sessao.get(models.Usuario, GESTOR).email == "gestora@agentica.test"
