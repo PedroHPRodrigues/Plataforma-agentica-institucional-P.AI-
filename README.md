@@ -301,15 +301,6 @@ O que levo do projeto:
 - Medir antes de opinar, e desconfiar da própria medição. Mais da metade das falhas dos nossos testes era do gabarito. Numa rodada de comparação de modelos, uma variável de ambiente esquecida fez o modelo errado responder. Percebi pelos números idênticos entre duas rodadas, descartei a rodada e passei a conferir qual modelo respondeu antes de medir. O código dos testes de estresse rodava numa aba do navegador, nunca foi versionado e se perdeu quando o Chrome descartou a aba: sobraram os números consolidados, e a lição foi versionar o código de teste desde o primeiro dia.
 - Registrar o motivo das decisões poupa discussões antigas. Quando alguém perguntava por que algo era assim, a resposta já estava escrita.
 
-## Limites e próximos passos
-
-- O modelo roda num servidor emprestado pelo professor, que será desligado. Por isso a demonstração online é simulada, e os vídeos acima guardam o sistema real funcionando, com as respostas do modelo roteirizadas.
-- Os testes de ataque foram feitos só com o modelo de 27B. A proteção dos dados está no código, mas nunca foi testada contra um modelo que obedeça a injeções com mais facilidade.
-- Não separamos o efeito do modelo do efeito da carga do servidor compartilhado nas medições de tempo. Está registrado como pendência.
-- O limite de gasto só avisa, e nada é bloqueado. Falta também um limite de tentativas de login e os cabeçalhos de segurança nas respostas da API.
-- Pedir uma resposta gigante prende uma das 8 vagas do modelo por 300 s. Uma proposta anotada é limitar os tokens de saída e os turnos simultâneos por pessoa.
-- Todos os dados são sintéticos. Ligar a plataforma a sistemas reais exigiria rever as regras de acesso e de privacidade.
-
 ## Estrutura do repositório
 
 ```
