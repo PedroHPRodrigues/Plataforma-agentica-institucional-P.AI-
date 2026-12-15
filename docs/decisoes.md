@@ -306,6 +306,23 @@ Estas cinco aparecem no pedido de documentação e nos commits. Nenhuma está no
   `ferramentas/mascara.py`, `ferramentas/base.py`. Testes em `test_integracoes_*.py`, `test_contrato_interface.py`,
   `test_ferramentas_mascara_texto.py` e `test_ferramentas_mensagens_de_parametro.py`.
 
+### H18. Instalador do Postgres do mock, sem Docker
+- Decisão: `python -m mock.instalar_postgres` instala o mock num Postgres que já roda na máquina, com o mesmo resultado
+  do compose: banco `agentica_mock`, dono `mock` e os papéis `mock_leitura` (só `SELECT`) e `mock_escrita` (grava só o
+  que `mock/escritas.py` precisa). O padrão do repositório continua o SQLite local.
+- Quem e quando: Pedro, escrito em 12/11 sem Docker na máquina (instalou o Postgres oficial na porta 5433) e levado à
+  main em 15/12, quando o repositório foi refeito.
+- Motivo: o Docker não é dependência do `requirements.txt`, e o Postgres oficial dispensa.
+- No código: `mock/instalar_postgres.py` e `backend/tests/test_mock_instalar_postgres.py`. Só aceita host local, valida
+  os nomes de banco e de papéis, não imprime senha e não altera nada se o banco já existe sem `--recriar`. Os GRANT do
+  papel de escrita saem de `escritas.PRIVILEGIOS_DE_ESCRITA`, a mesma fonte do exportador, e um teste compara o conjunto
+  inteiro com o `03_papeis.sh`.
+- Porte para o mock atual: a branch partiu do mock de 12/11, que só tinha o papel de leitura. Ela entrou na main
+  adaptada ao esquema de hoje (papel `mock_escrita`, `MOCK_ESCRITA_PASSWORD` e `MOCK_ESCRITA_DATABASE_URL`); o resto do
+  mock da branch, que já estava superado, não entrou.
+- Verificado contra um Postgres 16 em Linux: instalação, repetição sem `--recriar`, `--recriar`, leitura e escrita pelos
+  papéis, e os dois papéis sem poder apagar nem criar tabela. Não foi rodado no Windows.
+
 ## Decisões do orquestrador (O1 a O13)
 
 Todas de 11/11, PLANO v2, escritas depois da crítica ao plano. "Para o Pedro ver" quer dizer que ele leu; só a O10

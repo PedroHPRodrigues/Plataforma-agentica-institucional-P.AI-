@@ -65,28 +65,58 @@ São 21 tabelas e 3028 linhas, 100% sintéticas (sem pessoa real de teste). A fo
 (`modelos.py` e `gerar.py`); um teste falha se o SQL do Git ficar diferente do que o código gera. Mudou o esquema ou o
 gerador: suba `VERSAO_DO_ESQUEMA` em `modelos.py` (se mudou o esquema) e rode `python -m mock.exportar`.
 
-## Postgres local do mock (opcional, precisa de Docker)
-O padrão continua o SQLite local. Quem tem Docker sobe um Postgres só do mock, já preenchido. Ele é separado do banco
-da plataforma: `mock/docker-compose.yml` tem outro container, outra porta (5433), outro volume e outro banco
-(`agentica_mock`). Tem dois papéis:
+## Postgres local do mock (opcional)
+O padrão continua o SQLite local. Há dois caminhos para um Postgres só do mock, já preenchido: o instalador, para quem
+já tem um Postgres na máquina (sem Docker), e o Docker. Os dois dão o mesmo resultado: o banco `agentica_mock`, separado
+do banco da plataforma (porta 5433, que é a do mock; a 5432 é a da plataforma), com três papéis:
 
 - `mock` (dono): cria e recria as tabelas. Só para quem administra o mock.
-- `mock_leitura`: só `SELECT`. É o das ferramentas. Não insere, não altera, não apaga e não cria nada.
+- `mock_leitura`: só `SELECT`. É o das ferramentas de leitura. Não insere, não altera, não apaga e não cria nada.
+- `mock_escrita`: lê tudo e grava só o que as ferramentas de escrita gravam depois da confirmação da pessoa
+  (`escritas.py`). Nunca apaga nem cria tabela.
 
-1. No `.env` da raiz, escolha duas senhas diferentes (só letras e números, para não quebrar a URL):
+### Sem Docker: instalador
+Precisa de um Postgres 13 ou mais novo rodando na própria máquina (no Windows, o instalador oficial da EDB) e da senha
+do superusuário `postgres`.
+
+1. No `.env`, escolha três senhas diferentes (só letras e números) para o dono, a leitura e a escrita do mock:
 
         MOCK_POSTGRES_PASSWORD=<senha do dono>
         MOCK_LEITURA_PASSWORD=<senha da leitura>
+        MOCK_ESCRITA_PASSWORD=<senha da escrita>
+
+2. Da raiz do repositório, rode (a senha do superusuário é pedida no terminal e não é gravada em lugar nenhum):
+
+        python -m mock.instalar_postgres --porta 5433
+
+   Ele cria o dono e os dois papéis, cria o banco, carrega `sql/postgres/` e confere, lendo pelo papel de leitura, que
+   as tabelas têm as linhas esperadas e que nenhum dos dois papéis consegue apagar. Só aceita `127.0.0.1`, `localhost`
+   e `::1`: o mock nunca é instalado no banco da plataforma nem no de outra pessoa. Com o banco já criado ele para sem
+   mexer em nada; `--recriar` apaga o banco do mock e instala de novo.
+3. Coloque no `.env` as duas URLs que ele imprime, com a senha de cada papel no lugar indicado (passo 3 do Docker,
+   abaixo).
+
+### Com Docker
+Quem tem Docker sobe o Postgres do mock com `mock/docker-compose.yml`, que tem outro container, outra porta, outro
+volume e outro banco que os da plataforma.
+
+1. No `.env` da raiz, escolha três senhas diferentes (só letras e números, para não quebrar a URL):
+
+        MOCK_POSTGRES_PASSWORD=<senha do dono>
+        MOCK_LEITURA_PASSWORD=<senha da leitura>
+        MOCK_ESCRITA_PASSWORD=<senha da escrita>
 
 2. Suba o container, da raiz do repositório (o `--env-file` é necessário porque o compose fica em `mock/`):
 
         docker compose --env-file .env -f mock/docker-compose.yml up -d
 
-   Na primeira subida ele cria as tabelas, carrega os dados e cria o papel de leitura. Não há passo de Python.
+   Na primeira subida ele cria as tabelas, carrega os dados e cria os papéis de leitura e de escrita. Não há passo de
+   Python.
 
-3. No `.env`, aponte as ferramentas para ele com o papel de leitura:
+3. No `.env`, aponte as ferramentas para ele: a leitura com o papel de leitura e as escritas com o de escrita:
 
         MOCK_DATABASE_URL=postgresql+psycopg://mock_leitura:<senha da leitura>@127.0.0.1:5433/agentica_mock
+        MOCK_ESCRITA_DATABASE_URL=postgresql+psycopg://mock_escrita:<senha da escrita>@127.0.0.1:5433/agentica_mock
 
    A porta 5433 é a do mock. A 5432 é a da plataforma e nunca deve ir em `MOCK_DATABASE_URL`. O terminal
    (`agentes/terminal.py`) lê o `.env`; para o gerador e os testes, a variável precisa estar no ambiente do terminal

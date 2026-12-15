@@ -97,7 +97,12 @@ ferramentas e o diretório de funcionários usam essa função.
 Postgres local: `mock/docker-compose.yml` sobe um Postgres 16 só do mock (porta 5433, banco `agentica_mock`, volume
 próprio) e, na primeira subida, roda sozinho `sql/postgres/` (esquema, dados e o papel `mock_leitura`, só `SELECT`).
 `MOCK_DATABASE_URL` usa o papel de leitura; recriar só com a URL do dono em `--url` (com a de leitura, o gerador sai
-com 2). O passo a passo está no `README.md`. O gerador lê `MOCK_DATABASE_URL` do ambiente do terminal, não do `.env`
+com 2). Sem Docker: `python -m mock.instalar_postgres` (`instalar_postgres.py`) instala o mesmo mundo num Postgres que já
+roda na máquina; só aceita host local, valida os nomes, não imprime senha, para sem mexer se o banco já existe
+(`--recriar` apaga e refaz) e confere a instalação lendo pelo papel de leitura. Os GRANT dos papéis estão em `papeis_sql`
+(os de escrita saem de `escritas.PRIVILEGIOS_DE_ESCRITA`) e espelham `03_papeis.sh`; um teste barra divergência. Teste de
+verdade: `MOCK_TESTE_POSTGRES_ADMIN_URL` (superusuário de um Postgres de teste; usa banco e papéis próprios e os apaga no
+fim). O passo a passo está no `README.md`. O gerador lê `MOCK_DATABASE_URL` do ambiente do terminal, não do `.env`
 (só `agentes/terminal.py` carrega o `.env`). Testes: `MOCK_TESTE_POSTGRES_URL` (dono; nome do banco com "mock" ou
 "teste") e `MOCK_TESTE_POSTGRES_LEITURA_URL` (papel de leitura num banco montado pelos três arquivos). Sem elas, tudo
 roda em SQLite em memória. Diferença conhecida: o Postgres não guarda o byte NUL em texto, então o caso "nulo no meio"
