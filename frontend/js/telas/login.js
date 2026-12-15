@@ -172,7 +172,7 @@ export function telaLogin({ aoEntrar, tokenDoLink = null }) {
           h("li", {}, icone("moeda"), h("span", {}, "Limite de gasto por pessoa, com aviso em 80%.")),
         ),
       ),
-      h("p", { class: "texto-3" }, "Ambiente de demonstração: todos os dados são sintéticos."),
+      h("p", { class: "texto-3" }, "P.AI é a plataforma agêntica institucional da empresa: reúne em um só lugar agentes de IA que consultam sistemas, fazem cálculos e respondem com os dados que o cargo de cada pessoa libera."),
     ),
     forma,
   );

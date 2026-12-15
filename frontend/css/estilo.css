@@ -315,7 +315,7 @@ textarea.entrada { resize: vertical; min-height: 96px; }
 .login-marca .logo-descricao { font-size: 1rem; color: rgba(255, 255, 255, 0.8); }
 .login-marca .logo-descricao b { color: var(--marca); }
 .login-marca h2 { color: #fff; font-size: 2.1rem; max-width: 18ch; margin: 36px 0 14px; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
-.login-marca .texto-3 { color: rgba(255, 255, 255, 0.66); }
+.login-marca .texto-3 { max-width: 38ch; font-size: 0.9rem; color: rgba(255, 255, 255, 0.72); }
 .login-marca ul { margin: 36px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 42ch; }
 .login-marca li { display: flex; gap: 10px; }
 .login-marca li .icone { color: var(--marca); margin-top: 2px; }
@@ -860,7 +860,7 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .login-identidade { gap: 14px; }
   .login-identidade .logo-marca { width: 48px; height: 48px; }
   .login-marca .logo-nome { font-size: 2.4rem; }
-  .login-marca ul { display: none; }
+  .login-marca ul, .login-marca > .texto-3 { display: none; }
   .grade.colunas-3, .grade.colunas-2, .grade.grade-grafico { grid-template-columns: 1fr; }
   .etapas { gap: 18px; }
   .etapa { font-size: 0.8rem; gap: 6px; }
