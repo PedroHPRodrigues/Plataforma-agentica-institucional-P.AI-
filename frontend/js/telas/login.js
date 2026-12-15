@@ -9,7 +9,7 @@ import { api } from "../api.js";
 import { CONFIG } from "../config.js";
 import { sessao } from "../sessao.js";
 import { h, iniciais, ROTULOS } from "../util.js";
-import { icone, logoMarca } from "../icones.js";
+import { icone, logoMarca, logoTexto } from "../icones.js";
 import { carregando, caixaErro } from "./componentes.js";
 
 const ESPERA_PARA_REENVIAR_S = 60;
@@ -163,17 +163,16 @@ export function telaLogin({ aoEntrar, tokenDoLink = null }) {
   const tela = h("div", { class: "login" },
     h("section", { class: "login-marca" },
       h("div", {},
-        h("div", { class: "login-identidade" }, logoMarca(),
-          h("div", { class: "logo-texto" }, "P", h("i", {}, "."), "AI", h("span", {}, "Plataforma Agêntica"))),
+        h("div", { class: "login-identidade" }, logoMarca(), logoTexto()),
         h("h2", {}, "Agentes de IA com governança, para Atendimento e Financeiro."),
         h("p", {}, "Crie e use agentes sem programar. O acesso é conferido pelo seu perfil, e cada ação fica registrada."),
+        h("ul", {},
+          h("li", {}, icone("escudo"), h("span", {}, "Modelo local: os dados não saem da empresa.")),
+          h("li", {}, icone("cadeado"), h("span", {}, "Permissão conferida duas vezes: no pedido e na ferramenta.")),
+          h("li", {}, icone("moeda"), h("span", {}, "Limite de gasto por pessoa, com aviso em 80%.")),
+        ),
       ),
-      h("ul", {},
-        h("li", {}, icone("escudo"), h("span", {}, "Modelo local: os dados não saem da empresa.")),
-        h("li", {}, icone("cadeado"), h("span", {}, "Permissão conferida duas vezes: no pedido e na ferramenta.")),
-        h("li", {}, icone("moeda"), h("span", {}, "Limite de gasto por pessoa, com aviso em 80%.")),
-      ),
-      h("p", { class: "texto-3" }, "Projeto BIA1102 · PUC-Rio · somente dados sintéticos"),
+      h("p", { class: "texto-3" }, "P.AI é a plataforma agêntica institucional da empresa: reúne em um só lugar agentes de IA que consultam sistemas, fazem cálculos e respondem com os dados que o cargo de cada pessoa libera."),
     ),
     forma,
   );
