@@ -55,4 +55,4 @@ Erros possíveis: `parametro_invalido` (nenhum ou mais de um destinatário, `pap
   - [A FAZER (Christopher e Isack, agentes, KAN-55): avisar no `Turno` que há prévia aguardando, para o orquestrador mostrar o cartão sem depender do texto do FINAL]
   - [DECIDIR (Pedro e Brenno, segurança): se o supervisor pode confirmar a prévia de outra pessoa; hoje só quem pediu confirma]
 - Limites conhecidos: o teto de envios e a fila de prévias ficam em memória (zeram ao reiniciar; com vários processos, cada um conta o seu); depois de um envio incerto (o servidor não confirmou), conferir a caixa de saída antes de pedir outra prévia; a conferência do host do SMTP próprio é feita a cada conexão, mas ainda há uma janela mínima de DNS entre a conferência e a conexão.
-- Situação: ativa, dados sintéticos. Nos testes, para servidores locais (`backend/tests/apoio_smtp.py` e `apoio_escritorio.py`).
+- Situação: ativa, dados sintéticos. Nos testes, para um servidor SMTP local (`backend/tests/apoio_smtp.py`).

@@ -51,7 +51,6 @@ avisos em memória (chat de exemplo `plantao` quando não há lista; `eu` vale s
 
 ## Hoje
 
-Conector real pronto. Nos testes, um servidor HTTP local no formato da Bot API
-(`backend/tests/apoio_integracoes_externas.py`). O sistema `telegram` de `mock.falhas` derruba a integração.
+Conector real pronto. O sistema `telegram` de `mock.falhas` derruba a integração.
 
 Interface: o cartão Telegram (três passos com botões: abrir o Telegram Web, copiar a mensagem `/start CÓDIGO` e esperar; a tela confere sozinha a cada 3 segundos enquanto o código vale) está na tela Conectores, sobre `POST /conectores/telegram/vincular` e `.../conferir`.

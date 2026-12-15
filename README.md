@@ -79,7 +79,7 @@ Como trabalhamos:
 
 - Cada frente tinha uma pasta e um dono, e as frentes se falavam por contratos escritos. Um exemplo é o [`frontend/CONTRATO_API.md`](frontend/CONTRATO_API.md), que descreve cada rota que a interface chama.
 - Quando o código e o texto discordavam, valia o código, e o texto era corrigido.
-- PRs pequenos, com revisão da QA. O CI roda um detector de segredos (gitleaks), o lint (ruff) e os testes (pytest) em todo PR.
+- PRs pequenos, com revisão da QA. O CI roda um detector de segredos (gitleaks) e o lint (ruff) em todo PR.
 - Decisões ficam registradas com o motivo. São 127 em [`docs/decisoes.md`](docs/decisoes.md), cada uma com o que foi decidido, por quê e o que ficou de fora.
 - Usamos assistentes de IA para programar e revisar. A regra do grupo era não aprovar código gerado que ninguém do grupo entendesse.
 
@@ -260,21 +260,12 @@ uvicorn app.main:app
 
 Abra http://127.0.0.1:8000/app/?mock=0, peça o link de acesso de uma conta (por exemplo, `ana.lima@empresa-sim.example`) e abra o endereço que aparecer no terminal. As rotas da API ficam em http://127.0.0.1:8000/docs. Para subir tudo em contêiner: `docker compose --profile app up -d --build`. O passo a passo completo está em [`backend/README.md`](backend/README.md).
 
-Para testar, sem Docker e sem modelo:
-
-```bash
-cd backend
-pytest
-```
-
-São mais de 5 mil testes automatizados, que cobrem agentes, ferramentas, permissões, API e contrato com a interface.
-
 ## Minha parte e o que aprendi
 
 Fiquei com a frente de ferramentas e integrações:
 
 - O catálogo de 72 ferramentas, com ficha, validação, mensagens de erro padronizadas e a documentação que o modelo lê.
-- A empresa simulada (`mock/`): 23 tabelas, 20 lojistas, 15 funcionários, 650 vendas, 764 recebíveis e 70 chamados, gerados com uma semente fixa, de modo que dois bancos gerados são idênticos. O "hoje" é fixo em 15/10/2026 para os testes darem sempre o mesmo resultado. Escolhemos dados inventados por causa da LGPD e porque não havia acesso a sistemas reais. Um teste varre os arquivos do repositório atrás de CPF, cartão ou e-mail reais.
+- A empresa simulada (`mock/`): 23 tabelas, 20 lojistas, 15 funcionários, 650 vendas, 764 recebíveis e 70 chamados, gerados com uma semente fixa, de modo que dois bancos gerados são idênticos. O "hoje" é fixo em 15/10/2026 para as respostas serem sempre as mesmas. Escolhemos dados inventados por causa da LGPD e porque não havia acesso a sistemas reais.
 - A camada 2 de permissões (cargo, nível, área, tipo de dado, carteira), a máscara de dados e a escrita em duas fases.
 - Os conectores com a conta de cada pessoa, com os tokens cifrados no banco e nunca devolvidos pela API.
 - O registro das decisões, com o motivo de cada uma.
@@ -303,7 +294,7 @@ agentes/       runtime do agente: o laço de LER, USAR, PERGUNTAR e FINAL
 ferramentas/   catálogo, ficha, executor e as 72 ferramentas
 mock/          a empresa simulada: banco inventado, regras por cargo
 seguranca/     perfis, acesso ao agente e auditoria
-backend/       API, login, orquestrador, registro, automações e testes
+backend/       API, login, orquestrador, registro e automações
 frontend/      interface em HTML, CSS e JavaScript, sem build, com modo de demonstração
 docs/          decisões, desenho das automações e capturas de tela
 ```

@@ -55,8 +55,7 @@ Interface: os cartões Outlook, Calendário e OneDrive (conectar, permitir escri
 
 ## Hoje
 
-Conector real escrito e testado contra um servidor local falso que imita o login da Microsoft, o Graph e o endereço
-de download (`backend/tests/apoio_escritorio.py`, em loopback). **Não foi possível testar contra a Microsoft de
+Conector real escrito, mas **não foi possível testar contra a Microsoft de
 verdade**: não há app registrado nem conta, e o projeto só usa dado sintético. Quem tiver o app roda, com
 `MODO_TERMINAL=1`:
 

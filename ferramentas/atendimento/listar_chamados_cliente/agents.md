@@ -29,4 +29,4 @@ Erros possíveis: `parametro_invalido` (id fora do formato ou limite fora de 1 a
   - `crm` (ver `integracoes/crm/README.md`): banco simulado do mock (`mock/consultas.py`), lido por `dados_sinteticos.py`
 - Permissão: nível e área na ficha em func.py; categoria `chamado` e escopo de carteira vêm do cargo (`mock/regras.py`) [aqui conectamos com Brenno: níveis e áreas oficiais, KAN-62].
 - Conteúdo de terceiros na saída: não (sem resumo e sem mensagens, só códigos e listas fechadas).
-- Situação: ativa, código em func.py, dados sintéticos. Antes se chamava `listar_tickets_cliente`; o nome mudou porque o mock, o DOC-MOCK e os gabaritos dizem "chamado".
+- Situação: ativa, código em func.py, dados sintéticos. Antes se chamava `listar_tickets_cliente`; o nome mudou porque o mock e o DOC-MOCK dizem "chamado".

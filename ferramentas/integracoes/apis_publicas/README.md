@@ -29,5 +29,4 @@ da Praça da Sé e a lista de moedas.
 ## Hoje
 
 Consulta real. No modo `simulado`, sem rede: os 3 CEPs de exemplo de `ferramentas/dados_sinteticos.py` e três
-moedas com valores fixos e ilustrativos (a resposta diz isso no campo `fonte`). Nos testes, um servidor HTTP local
-que fala como as duas APIs (`backend/tests/apoio_http.py`).
+moedas com valores fixos e ilustrativos (a resposta diz isso no campo `fonte`).

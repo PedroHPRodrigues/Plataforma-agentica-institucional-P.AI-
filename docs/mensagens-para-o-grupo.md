@@ -3,6 +3,8 @@
 Textos prontos para o Pedro mandar. Cada mensagem diz o que mudou na pasta da pessoa ou no que ela usa, o que ajudaria
 fazer e o que pode quebrar. Nada aqui foi enviado nem postado. O Pedro lê, ajusta e decide quando mandar.
 
+> Nota: as menções a arquivos de teste neste registro descrevem o desenvolvimento. O repositório mantém só uma parte desses testes (veja `backend/tests/` e `testes/`); os demais ficam apenas no histórico do Git.
+
 ## Conectores (04/12)
 
 Nada foi enviado. Textos curtos para o Pedro colar. A branch `ferramentas/conectores` acrescenta a tela Conectores, as rotas `/conectores` e a conta de cada pessoa

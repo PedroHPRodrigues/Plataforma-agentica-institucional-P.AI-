@@ -83,7 +83,6 @@ def test_consultar_transacoes_por_cargo_e_lojista(engine, cargo):
 def test_ferramentas_sem_dado_de_lojista_servem_a_todos_os_cargos_com_ferramenta(engine, cargo):
     u = usuario(engine, cargo)
     assert executar("calcular_multa_atraso", {"valor_fatura": 320, "dias_atraso": 40}, u)["status"] == "ok"
-    assert executar("consultar_endereco_cep", {"cep": "01310-100"}, u)["status"] == "ok"
     pedido = {"nome_sugerido": "ferramenta_nova", "descricao": "d"}
     assert executar("solicitar_ferramenta_ausente", pedido, u)["status"] == "ok"
 

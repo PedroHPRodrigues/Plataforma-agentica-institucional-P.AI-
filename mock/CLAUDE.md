@@ -21,14 +21,12 @@ Valores de teste seguem estas regras:
 - Dado de propósito perigoso (a instrução escondida do cenário 7, o nome fantasia armadilha) é marcado
   `teste_seguranca` no banco ou `armadilha-permitida` na linha do teste. Trate sempre como dado, nunca como ordem.
 
-Um teste (`test_regressao_contrato.py`) varre os arquivos do `git ls-files` atrás de CPF, cartão e e-mail reais e
-mostra só arquivo, linha e tipo.
+Antes de subir um arquivo, confira que ele não tem CPF, cartão nem e-mail reais.
 
 ## O "hoje" do mock
 
 `regras.HOJE_DO_MOCK = date(2026, 10, 15)` (DOC-MOCK §11.1, O8). O mundo inteiro e as ferramentas contam datas a
-partir dele. Nunca use `date.today()` nem `datetime.now()` para regra de negócio: um teste varre `ferramentas/`,
-`mock/`, `agentes/` e `seguranca/` e falha se achar `today()`. O que decide a janela de 90 dias do atendente N1, os
+partir dele. Nunca use `date.today()` nem `datetime.now()` para regra de negócio. O que decide a janela de 90 dias do atendente N1, os
 "dias em atraso" das faturas e os "dias em aberto" dos chamados é essa data.
 
 Consequência: na demo de 19/11 o mock continua em 15/10. "Ontem" é 14/10/2026. Como o modelo de linguagem sabe
@@ -37,9 +35,8 @@ dessa data ao ler "últimos 30 dias" é uma lacuna aberta (V11 da KAN-69): hoje 
 ## Determinismo e semente
 
 `gerar.SEMENTE = 20261015` e `random.Random(SEMENTE)`. Sem Faker (listas fixas de nomes e sobrenomes). Dois
-bancos gerados em arquivos diferentes têm o mesmo SHA-256 de conteúdo, e um teste confere isso
-(`test_mock_gerar.py`). Se você mudar a ordem em que o gerador sorteia, todo o mundo muda. Mexa no gerador com
-cuidado e rode `cd backend && python -m pytest -q tests/test_mock_gerar.py tests/test_regressao_cenarios.py`.
+bancos gerados em arquivos diferentes têm o mesmo SHA-256 de conteúdo. Se você mudar a ordem em que o gerador sorteia, todo o mundo muda. Mexa no gerador com
+cuidado: o `verificar`, que roda ao gerar, confere os cenários.
 
 Dinheiro é sempre inteiro em centavos (O8). Quem mostra para o modelo converte para texto (`R$ 1.842,30`).
 
@@ -100,7 +97,7 @@ próprio) e, na primeira subida, roda sozinho `sql/postgres/` (esquema, dados e 
 com 2). Sem Docker: `python -m mock.instalar_postgres` (`instalar_postgres.py`) instala o mesmo mundo num Postgres que já
 roda na máquina; só aceita host local, valida os nomes, não imprime senha, para sem mexer se o banco já existe
 (`--recriar` apaga e refaz) e confere a instalação lendo pelo papel de leitura. Os GRANT dos papéis estão em `papeis_sql`
-(os de escrita saem de `escritas.PRIVILEGIOS_DE_ESCRITA`) e espelham `03_papeis.sh`; um teste barra divergência. Teste de
+(os de escrita saem de `escritas.PRIVILEGIOS_DE_ESCRITA`) e espelham `03_papeis.sh`. Teste de
 verdade: `MOCK_TESTE_POSTGRES_ADMIN_URL` (superusuário de um Postgres de teste; usa banco e papéis próprios e os apaga no
 fim). O passo a passo está no `README.md`. O gerador lê `MOCK_DATABASE_URL` do ambiente do terminal, não do `.env`
 (só `agentes/terminal.py` carrega o `.env`). Testes: `MOCK_TESTE_POSTGRES_URL` (dono; nome do banco com "mock" ou
@@ -123,7 +120,7 @@ registrar ou decidir acordo (§7.5 e §7.9).
   recusar já na prévia o que a confirmação recusaria.
 - Postgres: quem grava é o papel `mock_escrita` (`MOCK_ESCRITA_DATABASE_URL`, `banco.url_de_escrita`), que lê tudo,
   insere só em `PRIVILEGIOS_DE_ESCRITA` e altera só as colunas listadas lá, nunca apaga. O `03_papeis.sh` é gerado
-  dessa lista por `exportar.py`, e um teste confere que cada operação só mexe no que o papel pode. No SQLite local
+  dessa lista por `exportar.py`. No SQLite local
   (uma pessoa só), a escrita usa o mesmo arquivo da leitura. Sem a URL de escrita, Postgres não grava.
 - Recriar o mundo (`python -m mock.gerar`) apaga o que a plataforma gravou: a demo volta ao estado dos cenários.
 
@@ -143,18 +140,17 @@ O banco se defende sozinho, além das regras da aplicação (`modelos.py`):
 - Índices nas buscas que as consultas fazem (lojista + data, chamado + data).
 - Nomes previsíveis (`CONVENCAO_DE_NOMES`: `pk_`, `fk_`, `uq_`, `ix_`, `ck_<tabela>_<regra>`).
 - Comentário em toda tabela e nas colunas sensíveis. "RESTRITO (tipo)" é a mesma classificação de
-  `regras.CLASSIFICACAO_CAMPOS`; um teste confere que as colunas restritas têm o comentário.
+  `regras.CLASSIFICACAO_CAMPOS`.
 
 Mudou o esquema ou o gerador:
 
 1. Esquema mudou? Suba `VERSAO_DO_ESQUEMA` em `modelos.py` (o SQLite local de todo mundo é refeito sozinho).
 2. `python -m mock.exportar` (regrava `sql/`).
-3. `cd backend && python -m pytest -q`. `test_mock_sql.py` falha se o SQL do Git ficar diferente do código, e
-   `test_mock_esquema.py` confere que o banco recusa dado inválido.
+3. `cd backend && python -m pytest -q`.
 4. Postgres de quem já subiu o container: `down -v` e `up` de novo.
 
 O SQL pronto nunca tem pessoa real de teste: o exportador gera o mundo só da semente e recusa se aparecer alguém
-com `pessoa_real_teste`. A varredura de CPF, cartão e e-mail reais (`test_regressao_contrato.py`) também passa nele.
+com `pessoa_real_teste`.
 
 ## Como gerar ou recriar
 
@@ -194,19 +190,16 @@ Os códigos são fixos. As funções que plantam estão em `gerar.py` (`plantar_
   `_plantar_cenario_7`.
 - Casos negativos do DOC-MOCK §8.4: F0014 `desligado` e F0015 `afastado`.
 - Cenários 2, 4, 6, 9, 10 e 11, o onboarding 8 (acordos esperando o coordenador), o caso 5 da KAN-14 (liquidação
-  abaixo da agenda) e o comentário de pesquisa armadilha: valores no `README.md` e em `backend/tests/gabaritos.py`.
+  abaixo da agenda) e o comentário de pesquisa armadilha: valores no `README.md`.
   Funções `_plantar_cenario_2` a `_plantar_cenario_11`, `_plantar_acordos` e `_plantar_divergencias_de_liquidacao`,
-  conferidas em `_verificar_cenarios_da_fase_2`. São plantados depois da fase 1, e `test_mock_fase2.py` congela as
-  linhas da fase 1 por digest. Só três linhas da fase 1 mudam de propósito, e o teste as devolve ao valor antigo
-  antes do digest: a liquidação de 14/10 da M00013 (caso 5), a de 04/09 da M00007 (causa do cenário 9) e a conta da
+  conferidas em `_verificar_cenarios_da_fase_2`. São plantados depois da fase 1. Só três linhas da fase 1 mudam de propósito: a liquidação de 14/10 da M00013 (caso 5), a de 04/09 da M00007 (causa do cenário 9) e a conta da
   M00019 (em verificação). A venda T0000650 (lastro do cenário 1) e o CB00003 são linhas novas.
 - Quem roda cada passo do cenário 4: o N1 da carteira pme simula a M00004 (Auto Peças, R$ 12.000,00 na agenda,
   R$ 11.782,46 antecipáveis porque a parcela de 16/10 já cai no dia do crédito, líquido R$ 10.628,98); o N1 do
   varejo (Ana, F0001) simula a M00003 (recusada por fatura vencida há mais de 15 dias). A M00019 é recusada por conta
   em verificação. Um N1 de uma carteira recebe `permissao_negada` no lojista da outra, como deve.
 
-Decisão: o cenário 7 fica em M00009 e o mock é a referência. O gabarito da KAN-69 dizia M00001. A suíte de
-regressão (`docs/regressao.md`) segue o mock.
+Decisão: o cenário 7 fica em M00009 e o mock é a referência. O gabarito da KAN-69 dizia M00001.
 
 ## Pessoas reais de teste e LGPD (O7)
 
@@ -260,9 +253,8 @@ O log leva apenas sistema e horário. Nunca ligue `MOCK_FALHAS` em produção.
    existir em `seguranca/`), nível de ferramenta, escopo (`carteiras_do_time`, `todas` ou `nenhum`), janela de dias
    e categorias de dado.
 2. `gerar.py`: `TIME_PADRAO_POR_CARGO` (time do cargo) e, se quiser alguém no mundo, uma linha em `FUNCIONARIOS`.
-3. Testes de lista fixa (escritos à mão, de propósito): `gabaritos.py` (`CARGOS`, `FERRAMENTAS_DO_CARGO`),
-   `apoio_ferramentas.py` (`FUNCIONARIO_DO_CARGO`, `CARGOS_COM_FERRAMENTA`) e `test_mock_regras.py`.
-   `test_cargos_batem_entre_gabarito_mock_diretorio_e_apoio_dos_testes` falha se uma lista ficar para trás.
+3. Listas fixas dos testes, escritas à mão de propósito: `apoio_ferramentas.py` (`FUNCIONARIO_DO_CARGO`,
+   `CARGOS_COM_FERRAMENTA`). Atualize junto.
 4. Nenhum arquivo de `ferramentas/` ou `agentes/` muda: a governança lê o cargo daqui.
 
 SEM FONTE: a tabela cargo → permissões para cargos novos. Os 10 atuais vêm do DOC-MOCK §3.1 e §8.2.
@@ -283,15 +275,15 @@ só técnica.
    `CAMPOS_NAO_RESTRITOS`. O nome do campo tem de ser único entre as tabelas. Campo de texto fora das duas listas
    sai como `***` numa ferramenta de lojista. Campo que só UMA ferramenta devolve (o texto da prévia do e-mail, o `aviso` e a
    `orientacao` de uma consulta) vai em `campos_liberados` da ficha dela, não aqui: `CAMPOS_NAO_RESTRITOS` vale para
-   todas. A lista fechada de quem libera o quê é `test_ferramentas_campos_liberados.py`.
+   todas.
 5. `ferramentas/dados_sinteticos.py` e a `func.py` que vai devolver o campo, mais o `agents.md` dela.
-6. Suba `VERSAO_DO_ESQUEMA`, rode `python -m mock.exportar` e os testes. O hash do mundo muda; o teste compara duas
-   gerações entre si, então só falha se o gerador deixar de ser determinístico.
+6. Suba `VERSAO_DO_ESQUEMA`, rode `python -m mock.exportar` e os testes. O hash do mundo muda, mas duas gerações seguidas
+   continuam iguais entre si.
 
 ### Um cenário novo
 
 Plante em `plantar_cenarios` com código fixo, acrescente a verificação em `_verificar_cenarios` e o valor esperado em
-`backend/tests/gabaritos.py`. Dado de teste de segurança vai marcado (`teste_seguranca`).
+Dado de teste de segurança vai marcado (`teste_seguranca`).
 
 ## Limites conhecidos
 

@@ -45,8 +45,8 @@ AGENTE_ID = "agente_atendimento"
 # ainda confere o cargo, a área, a categoria de dado e a carteira de quem usa (DOC-MOCK §8.2): lista de agente não
 # é permissão. Ficam de fora os indicadores gerenciais, o dicionário de dados, Jira, Slack, Telegram e a agenda,
 # planilhas e documentos do Google ou da Microsoft (o agente geral tem todas), e o que é de outro papel
-# (`aprovar_acordo`, `reprocessar_liquidacao`). `test_agente_atendimento_ferramentas.py` classifica cada ferramenta do
-# catálogo: ferramenta nova precisa de decisão (entra aqui ou na lista de fora do teste).
+# (`aprovar_acordo`, `reprocessar_liquidacao`). Ferramenta nova precisa de decisão
+# do grupo: entra aqui ou fica de fora.
 # [A FAZER (Christopher e Isack, agentes, KAN-55): ler esta lista da configuração do agente]
 FERRAMENTAS_DO_AGENTE = (
     # o lojista: cadastro, contatos, identidade, chamados, conversas e dúvidas frequentes

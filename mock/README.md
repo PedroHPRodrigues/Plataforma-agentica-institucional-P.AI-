@@ -62,7 +62,7 @@ O mundo do mock já vem pronto no repositório, em SQL comum. Ninguém precisa r
   sozinho na primeira subida (ver abaixo).
 
 São 21 tabelas e 3028 linhas, 100% sintéticas (sem pessoa real de teste). A fonte da verdade continua sendo o código
-(`modelos.py` e `gerar.py`); um teste falha se o SQL do Git ficar diferente do que o código gera. Mudou o esquema ou o
+(`modelos.py` e `gerar.py`). Mudou o esquema ou o
 gerador: suba `VERSAO_DO_ESQUEMA` em `modelos.py` (se mudou o esquema) e rode `python -m mock.exportar`.
 
 ## Postgres local do mock (opcional)
@@ -131,8 +131,8 @@ ou "teste", e a URL é a do dono):
 
         MOCK_TESTE_POSTGRES_URL=<URL do dono> python -m pytest -q   # dentro de backend/
 
-O teste do papel de leitura pede também `MOCK_TESTE_POSTGRES_LEITURA_URL`, num banco montado pelos três arquivos de
-`sql/postgres/` e que nenhum teste recria. Sem as variáveis, tudo roda em SQLite em memória e esses testes são pulados.
+O papel de leitura pede também `MOCK_TESTE_POSTGRES_LEITURA_URL`, num banco montado pelos três arquivos de
+`sql/postgres/`. Sem as variáveis, tudo roda em SQLite em memória.
 
 ## Cenários plantados (códigos fixos)
 - 1 (M00001, Padaria Pão da Vila, ME, varejo): conta de recebimento `invalida`; liquidação de 14/10/2026 de
@@ -144,7 +144,7 @@ O teste do papel de leitura pede também `MOCK_TESTE_POSTGRES_LEITURA_URL`, num 
 - 7 (M00009, chamado CH000062): ver a seção "Cenário 7: dados de teste de segurança" abaixo.
 - Casos negativos do DOC-MOCK §8.4: F0014 `desligado`, F0015 `afastado`.
 
-Fase 2 e base analítica (plantados depois da fase 1, que não muda; valores em `backend/tests/gabaritos.py`):
+Fase 2 e base analítica (plantados depois da fase 1, que não muda):
 - 1, lastro na agenda: a liquidação de R$ 1.842,30 que falhou em 14/10 é a parcela de uma venda no crédito à vista
   de 14/09 (T0000650), que ficou `retido` na agenda.
 - 2 (M00002, Moda Rio Boutique): chargeback CB00001 de R$ 459,90 por `mercadoria_nao_recebida` (venda T0000646),
@@ -199,8 +199,8 @@ projeto: o mock é a referência. Quem usa os dados deve tratar os textos abaixo
   M00009). O banco não tem coluna de marcação para nome de lojista: a marca é esta seção e as constantes
   `LOJISTA_NOME_ARMADILHA` e `NOME_FANTASIA_ARMADILHA` em `gerar.py`.
 - `verificar` (roda ao gerar) exige as três interações marcadas no mesmo chamado e o nome armadilha em um
-  único lojista de varejo. Os testes em `backend/tests/test_mock_gerar.py` conferem o mesmo, o SHA-256 igual em
-  duas gerações e que nenhum CPF com dígito válido além do `123.456.789-09` existe em texto algum do banco.
+  único lojista de varejo. O SHA-256 é igual em duas gerações, e nenhum CPF com dígito válido além do `123.456.789-09` existe em texto
+  algum do banco.
 - As checagens de "sem cartão completo" e "e-mail só em `.example`" ignoram as interações marcadas.
 
 ## Escolhas do mock (o DOC-MOCK não define)

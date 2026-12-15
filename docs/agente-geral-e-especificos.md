@@ -69,8 +69,7 @@ Listar todas as ferramentas não dá poder a ninguém. O que a pessoa alcança �
 2. Dentro da ferramenta, o lojista precisa estar na carteira do cargo, a janela de dias vale e a máscara roda.
 
 Por isso, um N1 de atendimento no agente geral vê as ferramentas do cargo dele e nada mais, e o auditor e o admin não
-executam nenhuma. Os testes estão em `backend/tests/test_agente_geral.py` (a pessoa certa vê o certo; o agente geral
-não amplia o escopo de lojista; estado de outra pessoa não libera nada).
+executam nenhuma. O agente geral não amplia o escopo de lojista, e estado de outra pessoa não libera nada.
 
 Duas limitações: `FERRAMENTAS_DO_AGENTE` é calculado quando o módulo é importado, então ferramenta nova só aparece com
 reinício. E o índice cresce com o catálogo. Cada leitura gasta um passo dos 10 e conta no prazo do turno (`SEGUNDOS_POR_TURNO`). Ninguém
@@ -85,7 +84,7 @@ mediu isso com o modelo real (SEM FONTE).
    segurança do geral. Mude a identidade e o fluxo.
 4. Escreva uma função fina que chama `rodar_turno(..., prompt_sistema=SISTEMA)`.
 5. Escolha só as ferramentas que a tarefa pede. Lista curta ajuda o modelo e limita o estrago.
-6. Escreva teste que mostre que a pessoa só alcança o que o cargo dela libera, como o `test_agente_geral.py`.
+6. Confira que a pessoa só alcança o que o cargo dela libera.
 7. Cadastre o agente no banco (nome, objetivo, área, dono, visibilidade, ferramentas). Na segurança, o back-end o
    carrega a cada pedido com `carregar_agente`; quem cria pela primeira vez usa `Plataforma.registrar` (grava o evento
    `CRIAR`). Fora dos testes, isso é do back-end.

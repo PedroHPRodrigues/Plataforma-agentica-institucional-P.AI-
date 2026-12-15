@@ -38,6 +38,5 @@ monta a caixa com as mensagens por e-mail do mundo simulado (o CRM do mock) e di
 
 ## Hoje
 
-Conector real pronto. Nos testes, um servidor IMAP local mínimo em socket de verdade (`backend/tests/apoio_imap.py`).
-O sistema `email_leitura` de `mock.falhas` derruba a leitura na demo. Ler a caixa pessoal de cada funcionário
+Conector real pronto. O sistema `email_leitura` de `mock.falhas` derruba a leitura na demo. Ler a caixa pessoal de cada funcionário
 fica para os conectores do Google Workspace e do Microsoft 365.

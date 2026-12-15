@@ -106,7 +106,7 @@ dele os indicadores gerenciais, o dicionário de dados, os avisos internos (Jira
 `registrar_defesa_chargeback`) e `listar_meus_chamados`, que aguarda decisão do Christopher e do Isack.
 
 ## Como rodar
-- Suíte (Python 3.11): `cd backend && python -m pytest -q -p no:cacheprovider`. Em 04/12: 4216 passados, 22 pulados, 1 xfail, em cerca de 4 minutos.
+- Suíte (Python 3.11): `cd backend && python -m pytest -q -p no:cacheprovider`. Cobre permissão por cargo e carteira, máscara, escrita com confirmação, login, conversas, auditoria e o laço do agente; leva cerca de 1 minuto.
 - Lint: `ruff check .` na raiz (sem avisos em 04/12).
 - Integração: `python -m ferramentas.integracoes testar <serviço>` (por exemplo `jira`, `slack`, `telegram`, `email`,
   `google_workspace`, `microsoft_365`, `sql`). Em modo simulado, o teste responde sem rede.
