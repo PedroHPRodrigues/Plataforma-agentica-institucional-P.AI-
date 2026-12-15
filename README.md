@@ -8,13 +8,27 @@ Plataforma Agêntica Institucional
 
 Qualquer pessoa de uma empresa cria e usa agentes de IA sem programar, com permissão por cargo, auditoria e limite de gasto desde o primeiro dia.
 
-[Demonstração online](https://pedrohprodrigues.github.io/Plataforma-agentica-institucional-P.AI-/) · [Como funciona de verdade](#como-funciona-de-verdade) · [Rodar na sua máquina](#rodar-na-sua-máquina) · [Minha parte](#minha-parte-e-o-que-aprendi)
+[Demonstração online](https://pedrohprodrigues.github.io/Plataforma-agentica-institucional-P.AI-/) · [Vídeos](#vídeos) · [Como funciona de verdade](#como-funciona-de-verdade) · [Rodar na sua máquina](#rodar-na-sua-máquina) · [Minha parte](#minha-parte-ferramentas-e-integrações) · [Glossário](#glossário)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-0b5261) ![FastAPI](https://img.shields.io/badge/FastAPI-API%20REST-0b5261) ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-0b5261) ![Dados sintéticos](https://img.shields.io/badge/dados-100%25%20sint%C3%A9ticos-0b5261)
 
 <img src="docs/img/conversa.png" width="880" alt="Conversa com um agente na demonstração: a resposta vem com o caminho que o agente percorreu">
 
 </div>
+
+## Nesta página
+
+- [Sobre o projeto](#sobre-o-projeto), [O problema](#o-problema) e [A proposta](#a-proposta): de onde o projeto veio e o que ele queria resolver.
+- [O que a plataforma faz](#o-que-a-plataforma-faz): os seis requisitos da proposta e o que cada um virou.
+- [Como o projeto foi feito](#como-o-projeto-foi-feito): as etapas, a banca e a forma de trabalhar do grupo.
+- [Experimente](#experimente): a demonstração online, com um roteiro de teste.
+- [Vídeos](#vídeos): sete gravações do sistema real, seis sobre a plataforma e uma sobre a minha parte.
+- [Como funciona de verdade](#como-funciona-de-verdade): arquitetura, ferramentas, segurança e medições.
+- [Rodar na sua máquina](#rodar-na-sua-máquina): o passo a passo para subir o sistema.
+- [Minha parte: ferramentas e integrações](#minha-parte-ferramentas-e-integrações): o que fiz em detalhe, e o que aprendi.
+- [Limites e próximos passos](#limites-e-próximos-passos): o que ficou de fora ou sem teste.
+- [Glossário](#glossário): o significado dos termos técnicos usados aqui.
+- [Estrutura do repositório](#estrutura-do-repositório): o que há em cada pasta.
 
 ## Sobre o projeto
 
@@ -68,7 +82,7 @@ O grupo acrescentou quatro coisas que a proposta não pedia:
 
 ## Como o projeto foi feito
 
-O trabalho andou em três etapas:
+O trabalho andou em duas etapas:
 
 - Sprints 1 e 2: a proposta, a arquitetura e uma demonstração de ponta a ponta (login, conversa, ferramentas, rastro), apresentada à banca em 26/11.
 - Sprint 3, até 10/12: ferramentas de escrita com confirmação, conectores, automações, criação guiada, monitoramento, testes de estresse e testes de ataque.
@@ -105,15 +119,13 @@ Para testar:
 
 O botão "Reiniciar demo", na barra lateral, apaga o que você criou.
 
-## Como funciona de verdade
+## Vídeos
 
-O sistema real é o que o repositório entrega: um back-end FastAPI, um banco PostgreSQL, uma empresa simulada com dados inventados e um modelo de linguagem de 27 bilhões de parâmetros (da família Qwen) rodando num servidor Ollama.
+A demonstração online é simulada, então estas gravações guardam o sistema real funcionando. Nelas, o login, as permissões, as ferramentas e o registro de cada chamada rodam de verdade. As respostas do modelo de linguagem são roteirizadas, para que cada gravação saia curta e igual a cada vez.
 
-### Vídeos
+Os vídeos não têm áudio e trazem legendas na tela: as caixas escuras dizem o que a pessoa está vendo, e as brancas, com o título "Nos bastidores", dizem o que a plataforma faz por trás. Os sete somam cerca de 14 minutos. Quem tiver só alguns, pode ver o 1 e o 5. Clique numa miniatura para abrir o vídeo.
 
-São gravações da plataforma funcionando, sem áudio e com legendas explicativas na tela. Nelas, o login, as permissões, as ferramentas e o registro de cada chamada rodam de verdade. As respostas do modelo de linguagem são roteirizadas, para que cada gravação saia curta e igual a cada vez. Clique numa miniatura para abrir o vídeo.
-
-#### A plataforma por inteiro
+### A plataforma por inteiro
 
 <a href="docs/videos/01-entrar-e-perguntar.mp4"><img src="docs/videos/miniaturas/01.jpg" alt="Miniatura do vídeo 1: Entrar e perguntar com ferramenta" width="560"></a>
 
@@ -139,11 +151,15 @@ Vídeo 5, Do pedido à ação pendente (2:17). Uma pergunta que envolve dois loj
 
 Vídeo 6, Perfis e acessos (2:13). Supervisor, Admin global, Auditor e Gestor de acessos na mesma plataforma, cada um vendo só o que o seu papel permite. Quem está fora do diretório da empresa não entra, e a troca de perfil é confirmada antes de valer.
 
-#### Minha parte: ferramentas e integrações
+### Ferramentas e integrações (a minha parte)
 
 <a href="docs/videos/07-ferramentas-e-integracoes.mp4"><img src="docs/videos/miniaturas/07.jpg" alt="Miniatura do vídeo 7: Ferramentas e integrações" width="560"></a>
 
 Vídeo 7, Ferramentas e integrações (3:18). O catálogo de 72 ferramentas visto por quem monta um agente, com as bloqueadas e o motivo de cada bloqueio. Depois, o envio de e-mail com prévia, aviso de destinatário e confirmação, e a tela de Conectores, onde cada pessoa liga as próprias contas e a empresa simulada fica atrás das ferramentas.
+
+## Como funciona de verdade
+
+O sistema real é o que o repositório entrega: um back-end FastAPI, um banco PostgreSQL, uma empresa simulada com dados inventados e um modelo de linguagem de 27 bilhões de parâmetros (da família Qwen) rodando num servidor Ollama.
 
 ### Visão geral
 
@@ -283,15 +299,61 @@ uvicorn app.main:app
 
 Abra http://127.0.0.1:8000/app/?mock=0, peça o link de acesso de uma conta (por exemplo, `ana.lima@empresa-sim.example`) e abra o endereço que aparecer no terminal. As rotas da API ficam em http://127.0.0.1:8000/docs. Para subir tudo em contêiner: `docker compose --profile app up -d --build`. O passo a passo completo está em [`backend/README.md`](backend/README.md).
 
-## Minha parte e o que aprendi
+## Minha parte: ferramentas e integrações
 
-Fiquei com a frente de ferramentas e integrações:
+Fiquei com a frente de ferramentas e integrações: tudo o que o agente consegue fazer além de conversar, mais a empresa simulada de onde saem os dados. O [vídeo 7](#ferramentas-e-integrações-a-minha-parte) percorre esta parte na tela.
+
+### O que entreguei
 
 - O catálogo de 72 ferramentas, com ficha, validação, mensagens de erro padronizadas e a documentação que o modelo lê.
 - A empresa simulada (`mock/`): 23 tabelas, 20 lojistas, 15 funcionários, 650 vendas, 764 recebíveis e 70 chamados, gerados com uma semente fixa, de modo que dois bancos gerados são idênticos. O "hoje" é fixo em 15/10/2026 para as respostas serem sempre as mesmas. Escolhemos dados inventados por causa da LGPD e porque não havia acesso a sistemas reais.
 - A camada 2 de permissões (cargo, nível, área, tipo de dado, carteira), a máscara de dados e a escrita em duas fases.
 - Os conectores com a conta de cada pessoa, com os tokens cifrados no banco e nunca devolvidos pela API.
 - O registro das decisões, com o motivo de cada uma.
+
+### As 8 áreas do catálogo
+
+As ferramentas ficam agrupadas por assunto. Em cada área, o que existe e alguns exemplos:
+
+- Financeiro (19): multa e juros de fatura em atraso, parcelas, liquidações (os depósitos que a empresa faz ao lojista), acordos de pagamento, contestações (quando o cliente do lojista questiona uma compra no cartão) e antecipação de recebíveis (receber antes do prazo o que o lojista ainda tem a receber de vendas). Exemplos: `calcular_multa_atraso`, `consultar_liquidacoes_cliente`, `registrar_acordo`, `simular_antecipacao`.
+- Atendimento (17): cadastro e contatos do lojista, histórico de contato, chamados (abrir, anotar, mudar a situação), base de conhecimento e a conferência de que o telefone e o e-mail de quem fala estão no cadastro do lojista. Exemplos: `consultar_cliente`, `abrir_chamado`, `verificar_identidade_contato`.
+- Documentos e agenda (9): ler e criar planilhas e documentos, eventos da agenda e os anexos do chat. Exemplos: `ler_planilha`, `criar_evento_agenda`, `entregar_arquivo`.
+- Dados e indicadores (8): o catálogo de dados da empresa (estrutura de cada conjunto, de onde vem e quem é o responsável), receita do período, taxa de contestação, volume de chamados e cálculo de retorno sobre investimento. Exemplos: `consultar_linhagem_conjunto`, `resumir_receita_periodo`, `calcular_roi`.
+- Comunicação (8): e-mail, Slack e Telegram. Exemplos: `enviar_email`, `enviar_mensagem_slack`, `enviar_aviso_telegram`.
+- Chamados internos (7): o Jira, onde a equipe registra pedidos de trabalho. Dá para abrir, buscar, atribuir, comentar e mudar a situação de um chamado. Exemplos: `abrir_chamado_jira`, `buscar_chamados_jira`.
+- Consultas públicas (2): endereço a partir do CEP e cotação de moeda, em serviços abertos da internet (ViaCEP e o PTAX do Banco Central). São as únicas ferramentas que falam com serviços reais sem conta de ninguém.
+- Plataforma (2): `criar_automacao`, que cria uma tarefa agendada por conversa, e `solicitar_ferramenta_ausente`, que registra o pedido de uma ferramenta que o catálogo ainda não tem.
+
+Das 72, 42 só leem, 5 calculam e 25 escrevem. O cargo decide quais ficam liberadas para cada pessoa, e as bloqueadas aparecem no catálogo com o motivo (por exemplo, "esta ferramenta é de outra área" ou "seu cargo não tem o nível que esta ferramenta pede").
+
+### Integrações e conectores
+
+Uso duas palavras com sentidos diferentes. Integração é a ligação entre uma ferramenta e um sistema, como o banco de pagamentos ou o Jira. Conector é a conta de uma pessoa num desses sistemas. Há três tipos de ligação:
+
+- Sistemas da empresa, simulados: o CRM de atendimento (o cadastro de clientes e chamados), o banco do núcleo de pagamentos, cobrança e disputas, a base analítica, o dicionário de dados e os anexos do chat. Ficam atrás das ferramentas, sem nada para a pessoa configurar, e são alimentados pela empresa simulada.
+- Serviços abertos: as consultas públicas de CEP e de moeda.
+- Contas da pessoa, na tela Conectores: Gmail, Google Agenda, Google Drive, Outlook, Calendário e OneDrive (da Microsoft), Slack, Jira, Telegram e um SMTP próprio (o servidor de e-mail de quem tem um). O agente age com a conta de quem pediu, nunca com a de outra pessoa.
+
+Como as contas pessoais funcionam:
+
+- A pessoa entra no serviço e autoriza o acesso lá (esse mecanismo se chama OAuth), sem entregar a senha ao P.AI. Cada serviço pede permissões por partes. O Gmail e o Outlook pedem só o envio de e-mail por padrão, e no Gmail ler a caixa de entrada é uma permissão opcional à parte.
+- O que o serviço devolve para guardar (o token de acesso) fica cifrado no banco e nunca volta para a tela nem para o registro. Desconectar um serviço tira só as permissões dele.
+- O Telegram usa um bot da plataforma. Cada pessoa liga o próprio chat por um link com um código que vale 10 minutos.
+- Cada serviço só conecta de verdade depois que o app da plataforma é registrado no provedor (Google Cloud, Azure, Slack, Atlassian). Antes disso o cartão mostra "Ainda não configurado pela plataforma". Sem credencial, a integração roda em modo simulado, e a mensagem "sai" para uma caixa de saída em memória.
+
+### E-mail com prévia e confirmação
+
+O envio de e-mail (`enviar_email`) mostra como funciona uma ferramenta de escrita. O fluxo é este:
+
+1. O agente monta o e-mail, e a plataforma mostra uma prévia: para quem vai (um contato do lojista, um colega do diretório ou um endereço digitado), por qual conta sai e o texto, com CPF, telefone e e-mail já mascarados.
+2. A prévia traz avisos. Um endereço de exemplo, como os do banco simulado, não chega a ninguém. Um endereço digitado fica marcado como externo. Se o texto leva dado sensível, a pessoa precisa digitar o endereço de novo para confirmar.
+3. O e-mail só sai depois que a pessoa clica em "Enviar e-mail", e o registro da chamada é gravado antes.
+4. Cada pessoa envia no máximo 5 e-mails a cada 10 minutos e 20 por dia. O teto limita o estrago de um agente enganado por um texto de terceiros e de quem confirma sem ler.
+5. A pessoa escolhe em Conectores por onde o e-mail sai: pela conta da plataforma, por um SMTP próprio (com uma senha de app, que é uma senha gerada só para um aplicativo, separada da senha do e-mail), pelo Gmail ou pelo Outlook. Se a forma escolhida não está pronta, o envio é recusado, e a plataforma nunca troca de caminho sozinha.
+
+O registro guarda quem enviou e qual ferramenta rodou, nunca o texto do e-mail.
+
+### O que aprendi
 
 O que levo do projeto:
 
@@ -308,18 +370,45 @@ O que levo do projeto:
 - Não separamos o efeito do modelo do efeito da carga do servidor compartilhado nas medições de tempo. Está registrado como pendência.
 - O limite de gasto só avisa, e nada é bloqueado. Falta também um limite de tentativas de login e os cabeçalhos de segurança nas respostas da API.
 - Pedir uma resposta gigante prende uma das 8 vagas do modelo por 300 s. Uma proposta anotada é limitar os tokens de saída e os turnos simultâneos por pessoa.
+- Os conectores foram validados com contas de teste reais em 07/12: Jira, Google Drive, Outlook, Telegram, Slack (envio, leitura, reação e criação de canal) e o envio pelo Gmail. Ficaram sem teste com conta real o Calendário e o OneDrive da Microsoft, a leitura da caixa do Gmail e o envio do Telegram feito pelo agente.
+- O Gmail só envia para qualquer pessoa, fora do modo de teste, depois que o Google revisa o app. No modo de teste ele aceita até 100 contas cadastradas, e a autorização expira em cerca de 7 dias, quando é preciso conectar de novo. Perder a chave que cifra as contas (`CHAVE_CREDENCIAIS`) apaga as contas ligadas.
+- O teto de e-mails por pessoa fica em memória e zera quando o servidor reinicia.
+- A prévia de uma escrita feita no chat vale 15 minutos e fica em memória, então um reinício do servidor a perde. A prévia de uma automação espera a pessoa sem prazo e sobrevive ao reinício, desde que a chave de cifra das contas (`CHAVE_CREDENCIAIS`) esteja configurada.
 - Todos os dados são sintéticos. Ligar a plataforma a sistemas reais exigiria rever as regras de acesso e de privacidade.
+
+## Glossário
+
+- Agente: um modelo de linguagem dentro de um laço. Ele lê o pedido, escolhe o próximo passo, usa uma ferramenta, lê o resultado e repete até responder.
+- Ferramenta: uma função que o agente pede para consultar ou calcular algo. Quem executa é o catálogo, não o modelo.
+- Catálogo: o conjunto das 72 ferramentas, com a ficha de cada uma, e o código que confere a permissão, executa, mascara a saída e registra a chamada.
+- Rastro: o passo a passo de uma resposta, que aparece no botão "Como cheguei nisso".
+- Perfil e cargo: o perfil (Admin global, Supervisor, Colaborador, Auditor ou Gestor de acessos) decide quem usa cada agente, na camada 1. O cargo decide quais ferramentas a pessoa alcança, na camada 2.
+- N1 e N2: os dois níveis de ferramenta. N2 é o maior, e quem tem N2 também usa as de N1.
+- Lojista e carteira: o lojista é o cliente da empresa, um comerciante que recebe pagamentos. A carteira é o grupo de lojistas que um cargo pode consultar.
+- Mascaramento: trocar parte de um dado por asteriscos (por exemplo, um CPF) antes que ele chegue ao modelo.
+- Escrita em duas fases: o agente gera uma prévia do que faria, a pessoa confirma e só então a ação acontece.
+- Falha fechada: se algo essencial falha (por exemplo, gravar a auditoria), a ação não acontece.
+- Injeção de instrução: um texto escondido num dado (como o nome de um lojista) que tenta mandar o modelo fazer outra coisa. A plataforma trata o que vem de terceiros como informação, nunca como ordem.
+- Token do modelo: um pedaço de texto, usado para medir e cobrar o uso. O custo simulado é calculado em cima dele.
+- Token de login: o comprovante assinado que o back-end entrega depois do login. Leva só um identificador neutro e a validade (o formato se chama JWT).
+- OAuth: o jeito de uma pessoa autorizar um app a usar a conta dela num serviço, sem entregar a senha.
+- SMTP: o protocolo (conjunto de regras) que os servidores usam para enviar e-mail. Senha de app é uma senha gerada só para um aplicativo.
+- p95: o valor abaixo do qual ficam 95% das medições. Mostra o tempo de um turno ruim sem ser puxado pelo pior caso isolado.
+- CI e lint: o CI roda checagens automáticas a cada alteração enviada ao repositório. O lint é uma delas e aponta erros comuns e desvios de estilo no código.
+- Mock e dados sintéticos: o mock é a empresa simulada, e sintéticos são os dados inventados que ela contém.
+- Shadow IT: tecnologia que as pessoas usam por conta própria, fora do controle da empresa.
+- LGPD: a lei brasileira de proteção de dados. Aqui ela guiou a regra de guardar o mínimo de dados possível.
 
 ## Estrutura do repositório
 
 ```
 agentes/       runtime do agente: o laço de LER, USAR, PERGUNTAR e FINAL
-ferramentas/   catálogo, ficha, executor e as 72 ferramentas
+ferramentas/   catálogo, ficha, executor, as 72 ferramentas e as integrações com cada serviço
 mock/          a empresa simulada: banco inventado, regras por cargo
 seguranca/     perfis, acesso ao agente e auditoria
 backend/       API, login, orquestrador, registro e automações
 frontend/      interface em HTML, CSS e JavaScript, sem build, com modo de demonstração
-docs/          decisões, desenho das automações e capturas de tela
+docs/          decisões, desenho das automações, capturas de tela e os vídeos (docs/videos)
 ```
 
 Cada pasta de código tem um `CLAUDE.md` ou `README.md` com o detalhe. O contrato entre a interface e o back-end está em [`frontend/CONTRATO_API.md`](frontend/CONTRATO_API.md).
