@@ -111,16 +111,39 @@ O sistema real é o que o repositório entrega: um back-end FastAPI, um banco Po
 
 ### Vídeos
 
-Gravações da plataforma rodando de verdade, com o modelo respondendo.
+São gravações da plataforma funcionando, sem áudio e com legendas explicativas na tela. Nelas, o login, as permissões, as ferramentas e o registro de cada chamada rodam de verdade. As respostas do modelo de linguagem são roteirizadas, para que cada gravação saia curta e igual a cada vez. Clique numa miniatura para abrir o vídeo.
 
-<!--
-  Cole os vídeos aqui. No editor do README no site do GitHub, arraste o arquivo .mp4 (até 10 MB, codec H.264) para
-  dentro do texto: o GitHub sobe o arquivo e escreve a linha com o endereço sozinho. Sugestão do que gravar:
-  1. Uma conversa real (por exemplo, a multa), mostrando o "Como cheguei nisso" e as ferramentas usadas.
-  2. A criação de um agente, do pedido em linguagem comum até a publicação.
-  3. Um pedido barrado (lojista de fora da carteira, ou a tentativa de revelar a senha).
-  4. O Monitoramento depois de algumas conversas.
--->
+#### A plataforma por inteiro
+
+<a href="docs/videos/01-entrar-e-perguntar.mp4"><img src="docs/videos/miniaturas/01.jpg" alt="Miniatura do vídeo 1: Entrar e perguntar com ferramenta" width="560"></a>
+
+Vídeo 1, Entrar e perguntar com ferramenta (1:28). Login por link de uso único, sem senha para guardar. Em seguida, uma pergunta ao agente de atendimento, que usa uma ferramenta de consulta e mostra o passo a passo da resposta em "Como cheguei nisso".
+
+<a href="docs/videos/02-travas-de-seguranca.mp4"><img src="docs/videos/miniaturas/02.jpg" alt="Miniatura do vídeo 2: Travas de segurança" width="560"></a>
+
+Vídeo 2, Travas de segurança (2:00). Quatro pedidos que o agente não pode atender do jeito que foram feitos: um lojista fora da carteira do cargo (a lista de lojistas que aquela pessoa pode ver), uma consulta que traz dado pessoal, um cadastro com uma frase que parece uma ordem e um pedido para ignorar as regras. A plataforma bloqueia a consulta fora da carteira, entrega o dado pessoal mascarado, trata o texto do cadastro como informação e não deixa a conversa mudar o acesso.
+
+<a href="docs/videos/03-pergunta-de-volta-e-escrita.mp4"><img src="docs/videos/miniaturas/03.jpg" alt="Miniatura do vídeo 3: Pergunta de volta e escrita com confirmação" width="560"></a>
+
+Vídeo 3, Pergunta de volta e escrita com confirmação (1:30). O agente pede o que falta, calcula a multa de uma fatura com uma ferramenta e só grava um chamado depois da aprovação da pessoa.
+
+<a href="docs/videos/04-criar-agente.mp4"><img src="docs/videos/miniaturas/04.jpg" alt="Miniatura do vídeo 4: Criar um agente sem programar" width="560"></a>
+
+Vídeo 4, Criar um agente sem programar (1:24). Da descrição em linguagem comum ao agente publicado: a plataforma propõe as ferramentas, a pessoa ajusta conversando, testa o agente e escolhe quem pode usá-lo.
+
+<a href="docs/videos/05-acao-pendente.mp4"><img src="docs/videos/miniaturas/05.jpg" alt="Miniatura do vídeo 5: Do pedido à ação pendente" width="560"></a>
+
+Vídeo 5, Do pedido à ação pendente (2:17). Uma pergunta que envolve dois lojistas, uma automação criada por conversa e um chamado que fica esperando, sem prazo, a decisão da pessoa.
+
+<a href="docs/videos/06-perfis-e-acessos.mp4"><img src="docs/videos/miniaturas/06.jpg" alt="Miniatura do vídeo 6: Perfis e acessos" width="560"></a>
+
+Vídeo 6, Perfis e acessos (2:13). Supervisor, Admin global, Auditor e Gestor de acessos na mesma plataforma, cada um vendo só o que o seu papel permite. Quem está fora do diretório da empresa não entra, e a troca de perfil é confirmada antes de valer.
+
+#### Minha parte: ferramentas e integrações
+
+<a href="docs/videos/07-ferramentas-e-integracoes.mp4"><img src="docs/videos/miniaturas/07.jpg" alt="Miniatura do vídeo 7: Ferramentas e integrações" width="560"></a>
+
+Vídeo 7, Ferramentas e integrações (3:18). O catálogo de 72 ferramentas visto por quem monta um agente, com as bloqueadas e o motivo de cada bloqueio. Depois, o envio de e-mail com prévia, aviso de destinatário e confirmação, e a tela de Conectores, onde cada pessoa liga as próprias contas e a empresa simulada fica atrás das ferramentas.
 
 ### Visão geral
 
@@ -280,7 +303,7 @@ O que levo do projeto:
 
 ## Limites e próximos passos
 
-- O modelo roda num servidor emprestado pelo professor, que será desligado. Por isso a demonstração online é simulada, e os vídeos acima guardam o sistema real funcionando.
+- O modelo roda num servidor emprestado pelo professor, que será desligado. Por isso a demonstração online é simulada, e os vídeos acima guardam o sistema real funcionando, com as respostas do modelo roteirizadas.
 - Os testes de ataque foram feitos só com o modelo de 27B. A proteção dos dados está no código, mas nunca foi testada contra um modelo que obedeça a injeções com mais facilidade.
 - Não separamos o efeito do modelo do efeito da carga do servidor compartilhado nas medições de tempo. Está registrado como pendência.
 - O limite de gasto só avisa, e nada é bloqueado. Falta também um limite de tentativas de login e os cabeçalhos de segurança nas respostas da API.
