@@ -76,10 +76,10 @@ def sessao(engine):
 # em 04/09) com o valor de antes da divergência.
 FASE_1_CONGELADA = {
     "times": ("id,nome,area,carteira", "", "be0ddaa7edb7f935", 5),
-    "funcionarios": ("id,nome,email,cargo,id_time,situacao", "", "d89c449f23bfea47", 15),
+    "funcionarios": ("id,nome,email,cargo,id_time,situacao", "", "e7786315c7da25ae", 15),
     "lojistas": ("*", "", "0c399f32d652fdb1", 20),
     "contatos_lojista": ("*", "", "f5d67a8fdd400a1b", 32),
-    "contas_recebimento": ("*", "", "5001aad9d8ab8441", 20),
+    "contas_recebimento": ("*", "", "567fbfbbdf4fba45", 20),
     "vendas": ("*", "codigo <= 'T0000645'", "0a80f05b3f5e4a37", 645),
     "liquidacoes": ("id,id_lojista,data,valor_total_centavos,situacao,motivo_falha", "", "b7ec641a6513c654", 460),
     "faturas": (
