@@ -329,8 +329,8 @@ export function telaCriacao({ usuario, parametros, ir }) {
       "aria-hidden": "true",
       style: {
         width: "26px", height: "26px", flex: "none", borderRadius: "50%", display: "grid", placeItems: "center",
-        fontSize: "0.8rem", fontWeight: 700, color: "var(--verde-700)", border: "1.5px solid var(--borda-forte)",
-        background: numerado ? "var(--verde-100)" : "var(--superficie)",
+        fontSize: "0.8rem", fontWeight: 700, color: "var(--acento-700)", border: "1.5px solid var(--borda-forte)",
+        background: numerado ? "var(--acento-100)" : "var(--superficie)",
       },
     }, conteudo);
 
@@ -446,7 +446,7 @@ export function telaCriacao({ usuario, parametros, ir }) {
       style: {
         alignSelf: autor === "pessoa" ? "flex-end" : "flex-start", maxWidth: "85%", padding: "8px 12px", whiteSpace: "pre-wrap",
         overflowWrap: "anywhere", borderRadius: "var(--raio)", border: "1px solid var(--borda)",
-        background: autor === "pessoa" ? "var(--verde-100)" : "var(--superficie-2)",
+        background: autor === "pessoa" ? "var(--acento-100)" : "var(--superficie-2)",
       },
     }, texto);
     const conversa = estado.rascunho.conversa ?? [];
@@ -624,7 +624,7 @@ export function telaCriacao({ usuario, parametros, ir }) {
     const opcao = (valor, titulo, texto, desabilitada, aviso) => h("label", { class: "ferramenta-item", style: { cursor: desabilitada ? "not-allowed" : "pointer", opacity: desabilitada ? 0.7 : 1 } },
       h("input", {
         type: "radio", name: "visibilidade", value: valor, checked: estado.visibilidade === valor, disabled: desabilitada,
-        style: { width: "18px", height: "18px", marginTop: "2px", accentColor: "var(--verde-600)" },
+        style: { width: "18px", height: "18px", marginTop: "2px", accentColor: "var(--acento-600)" },
         onchange: () => { estado.visibilidade = valor; desenhar(); },
       }),
       h("div", { style: { flex: 1 } }, h("div", { class: "nome", style: { fontFamily: "inherit" } }, titulo), h("div", { class: "desc" }, texto), aviso ? h("div", { class: "texto-3" }, aviso) : null),

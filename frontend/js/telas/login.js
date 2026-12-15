@@ -9,7 +9,7 @@ import { api } from "../api.js";
 import { CONFIG } from "../config.js";
 import { sessao } from "../sessao.js";
 import { h, iniciais, ROTULOS } from "../util.js";
-import { icone } from "../icones.js";
+import { icone, logoMarca } from "../icones.js";
 import { carregando, caixaErro } from "./componentes.js";
 
 const ESPERA_PARA_REENVIAR_S = 60;
@@ -163,7 +163,8 @@ export function telaLogin({ aoEntrar, tokenDoLink = null }) {
   const tela = h("div", { class: "login" },
     h("section", { class: "login-marca" },
       h("div", {},
-        h("div", { class: "logo-texto" }, "Plataforma ", h("span", { style: { color: "var(--marca)" } }, "Agêntica")),
+        h("div", { class: "login-identidade" }, logoMarca(),
+          h("div", { class: "logo-texto" }, "P", h("i", {}, "."), "AI", h("span", {}, "Plataforma Agêntica"))),
         h("h2", {}, "Agentes de IA com governança, para Atendimento e Financeiro."),
         h("p", {}, "Crie e use agentes sem programar. O acesso é conferido pelo seu perfil, e cada ação fica registrada."),
       ),

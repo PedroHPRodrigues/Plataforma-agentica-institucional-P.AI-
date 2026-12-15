@@ -52,7 +52,7 @@ export function icone(nome, classe = "icone") {
 
 export function logoMarca() {
   return svg(
-    '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#00a91a" stroke-width="9"/></svg>',
+    '<svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#173a8a" stroke="rgba(255,255,255,0.2)" stroke-width="2"/><path d="M23 49V15H35a11.5 11.5 0 0 1 0 23H23" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="46" r="5.2" fill="#f2a516"/></svg>',
     "logo-marca",
   );
 }

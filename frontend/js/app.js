@@ -205,7 +205,7 @@ function barraLateral(usuario, rotaAtual) {
   return h("aside", { class: "lateral" },
     h("a", { class: "logo", href: "#/painel", "aria-label": "Plataforma Agêntica, ir para o Início" },
       logoMarca(),
-      h("span", { class: "logo-texto" }, "P", h("span", {}, "A")),
+      h("span", { class: "logo-texto" }, "P", h("i", {}, "."), "AI", h("span", {}, "Plataforma Agêntica")),
     ),
     nav,
     h("div", { class: "lateral-rodape" },
