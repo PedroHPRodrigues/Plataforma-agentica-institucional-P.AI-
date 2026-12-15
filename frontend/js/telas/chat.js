@@ -15,14 +15,17 @@ import { itemConversa } from "./painel.js";
 import { textoDoMomento } from "./automacaoPecas.js";
 import { cartaoConfirmacao } from "./cartaoConfirmacao.js";
 
+// Na demonstração o código do lojista é CLI-0001; no sistema completo é M00001 (carteira Varejo, a que todo atendente vê).
+const codigo = (demonstracao, real) => (CONFIG.MOCK ? demonstracao : real);
 const SUGESTOES = {
-  consultar_cliente: "Qual a situação do cliente CLI-0001?",
-  consultar_transacoes_cliente: "Mostre as transações do CLI-0002",
+  consultar_cliente: `Qual a situação do cliente ${codigo("CLI-0001", "M00001")}?`,
+  consultar_transacoes_cliente: `Mostre as transações do ${codigo("CLI-0002", "M00003")}`,
   calcular_multa_atraso: "Calcule a multa de uma fatura de R$ 1.250,00 com 15 dias de atraso",
   consultar_endereco_cep: "Qual o endereço do CEP 01310-100?",
   enviar_email: "Envie o resumo da semana por e-mail para contador@escritorio.example",
   resumir_receita_periodo: "Qual foi a receita da última semana?",
   listar_tickets_cliente: "Liste os chamados abertos do CLI-0003",
+  listar_chamados_cliente: "Liste os chamados do lojista M00003",
 };
 
 

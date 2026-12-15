@@ -130,7 +130,6 @@ export function telaDetalheDeAutomacao({ automacaoId, consulta, ir, atualizarSel
 
   /** Para onde o resultado vai e se sai sozinho ou espera na fila. O e-mail aparece mascarado: a API nunca devolve o endereço inteiro. */
   function cartaoDoEnvio(a) {
-    if (!a.envio) return null;
     return h("section", { class: "cartao", "aria-labelledby": "titulo-envio" },
       h("div", { class: "cartao-titulo" }, h("h2", { id: "titulo-envio" }, "Envio do resultado")),
       h("p", { class: "resumo-envio" }, a.envio.resumo),
@@ -223,7 +222,7 @@ export function telaDetalheDeAutomacao({ automacaoId, consulta, ir, atualizarSel
       resumo(a),
       cartaoDaInstrucao(a),
       h("div", { class: "grade-detalhe" }, cartaoDaAgenda(a), cartaoDeSaude(a)),
-      cartaoDoEnvio(a),
+      ...(a.envio ? [cartaoDoEnvio(a)] : []),
       historico(a),
     );
   }
