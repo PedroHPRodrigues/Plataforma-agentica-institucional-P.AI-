@@ -395,6 +395,9 @@ Regras que valem para qualquer ferramenta nova em duas fases:
   Não entregue (o registro final falhou, ou deu erro depois de guardar a prévia): ela sai da fila e o conteúdo é
   apagado. Assim o agente que vê o erro e tenta de novo não deixa duas prévias, e ninguém confirma um pedido que o
   agente achou que tinha falhado, nem durante os milissegundos (ou segundos, com registro lento) do registro final.
+- Uma prévia por pedido da pessoa. A resposta do turno leva um cartão só (`confirmacao_da_execucao`), então `_guardar`
+  recusa a segunda prévia da mesma `execucao_id` com `MENSAGEM_UMA_PREVIA_POR_PEDIDO` (o agente diz para confirmar a
+  primeira e pedir a próxima). Vale para o chat; as automações montam quantas o limite permitir.
 - Na fase 1 nada age: `age_ao_executar = False` na `FerramentaComConfirmacao`. Por isso um erro de registro nela
   responde só "Registro indisponível." e nunca "a ação pode ter sido executada" (essa frase é da escrita direta
   e da fase 2, em que o e-mail pode ter saído).
