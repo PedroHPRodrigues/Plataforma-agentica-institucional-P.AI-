@@ -21,7 +21,7 @@ import { api, quandoSessaoExpirar, ErroApi } from "./api.js";
 import { CONFIG } from "./config.js";
 import { sessao } from "./sessao.js";
 import { h, limpar, iniciais, ROTULOS, formatar } from "./util.js";
-import { icone, logoMarca } from "./icones.js";
+import { icone, logoMarca, logoTexto } from "./icones.js";
 import { abrirDialogo } from "./telas/dialogo.js";
 import { medidorGasto, avisoDeLimite, linhaDeTema } from "./telas/componentes.js";
 import { aplicarTema } from "./tema.js";
@@ -206,9 +206,9 @@ function barraLateral(usuario, rotaAtual) {
     : null;
 
   return h("aside", { class: "lateral" },
-    h("a", { class: "logo", href: "#/painel", "aria-label": "Plataforma Agêntica, ir para o Início" },
+    h("a", { class: "logo", href: "#/painel", "aria-label": "P.AI, Plataforma Agêntica Institucional: ir para o Início" },
       logoMarca(),
-      h("span", { class: "logo-texto" }, "P", h("i", {}, "."), "AI", h("span", {}, "Plataforma Agêntica")),
+      logoTexto({ comDescricao: false }),
     ),
     nav,
     h("div", { class: "lateral-rodape" },
@@ -252,7 +252,7 @@ async function roteador() {
     const tela = telaLogin({ aoEntrar: () => ir("painel"), tokenDoLink });
     limpar(raiz).append(tela.elemento);
     limparTelaAnterior = tela.limpar;
-    document.title = "Entrar · Plataforma Agêntica";
+    document.title = "Entrar · P.AI";
     if (rota !== "login") history.replaceState(null, "", "#/login");
     return;
   }
@@ -285,7 +285,7 @@ async function roteador() {
   const tela = TELAS[rota]({ usuario, parametros: resto, consulta, ir, atualizarUsuario, atualizarSelo });
   principal.append(tela.elemento ?? tela);
   limparTelaAnterior = tela.limpar ?? null;
-  document.title = `${item?.rotulo ?? "Plataforma Agêntica"} · Plataforma Agêntica`;
+  document.title = `${item?.rotulo ?? "P.AI"} · P.AI`;
   atualizarSelo();
   manterSeloAtualizado();
 }

@@ -1,5 +1,5 @@
 // Ícones em SVG (traço simples, 24x24). Markup fixo, nunca vindo da API.
-import { svg } from "./util.js";
+import { h, svg } from "./util.js";
 
 const base = (corpo) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${corpo}</svg>`;
@@ -52,7 +52,18 @@ export function icone(nome, classe = "icone") {
 
 export function logoMarca() {
   return svg(
-    '<svg viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#173a8a" stroke="rgba(255,255,255,0.2)" stroke-width="2"/><path d="M23 49V15H35a11.5 11.5 0 0 1 0 23H23" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="46" r="5.2" fill="#f2a516"/></svg>',
+    '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#0f5c6b"/><path fill="#fff" d="M20.2 10H35A13 13 0 0 1 35 36H27A2 2 0 0 0 25 38V49.8A4.2 4.2 0 0 1 20.8 54H20.2A4.2 4.2 0 0 1 16 49.8V14.2A4.2 4.2 0 0 1 20.2 10Z"/><circle cx="35" cy="23" r="6.4" fill="#f28b6e"/></svg>',
     "logo-marca",
+  );
+}
+
+// P.AI lê-se "pai" e é a sigla de Plataforma Agêntica Institucional: com a descrição, as iniciais ficam em destaque.
+export function logoTexto({ comDescricao = true } = {}) {
+  const inicial = (letra) => h("b", {}, letra);
+  return h("span", { class: "logo-texto", role: "img", "aria-label": "P.AI, Plataforma Agêntica Institucional" },
+    h("span", { class: "logo-nome" }, "P", h("i"), h("b", {}, "AI")),
+    comDescricao
+      ? h("span", { class: "logo-descricao" }, inicial("P"), "lataforma ", inicial("A"), "gêntica ", inicial("I"), "nstitucional")
+      : null,
   );
 }
