@@ -70,6 +70,10 @@ MENSAGEM_NAO_ENCONTRADO = "Prévia não encontrada, expirada ou já usada."
 MENSAGEM_PREVIAS_DA_PESSOA = (
     f"Você já tem {LIMITE_POR_USUARIO} prévias abertas. Confirme ou descarte uma antes de pedir outra."
 )
+MENSAGEM_UMA_PREVIA_POR_PEDIDO = (
+    "Já existe uma prévia esperando a confirmação da pessoa neste pedido, e a tela mostra um cartão por resposta. "
+    "Não monte outra agora: diga que ela confirme essa prévia e peça a próxima ação em seguida."
+)
 MENSAGEM_PREVIAS_DA_AUTOMACAO = (
     f"Há {LIMITE_POR_USUARIO_AUTOMACAO} prévias de automação esperando a confirmação da pessoa. "
     "Ela precisa decidir algumas antes de a automação montar outras."
@@ -282,6 +286,15 @@ def _aviso_da_previa(ferramenta, usuario, conteudo):
     return " ".join(filter(None, avisos)) or None
 
 
+def _ja_tem_previa_neste_pedido(id_usuario, execucao_id):
+    """True se esta execução do agente já deixou uma prévia esperando `id_usuario`. Chamada com a trava tomada.
+
+    A resposta do turno carrega um cartão só (`confirmacao_da_execucao`); uma segunda prévia ficaria sem cartão."""
+    return execucao_id is not None and any(
+        p.id_usuario == id_usuario and p.contexto.get("execucao_id") == execucao_id for p in PEDIDOS.values()
+    )
+
+
 def _guardar(ferramenta, usuario, contexto, conteudo, previa):
     contexto = contexto if isinstance(contexto, dict) else {}
     contexto = {**contexto, "origem": contexto.get("origem") or ORIGEM_DA_EXECUCAO.get()}
@@ -298,6 +311,8 @@ def _guardar(ferramenta, usuario, contexto, conteudo, previa):
                 raise ErroFerramenta(
                     "parametro_invalido", MENSAGEM_PREVIAS_DA_AUTOMACAO if automatica else MENSAGEM_PREVIAS_DA_PESSOA
                 )
+            if not automatica and _ja_tem_previa_neste_pedido(usuario.id_usuario, contexto.get("execucao_id")):
+                raise ErroFerramenta("parametro_invalido", MENSAGEM_UMA_PREVIA_POR_PEDIDO)
             if len(PEDIDOS) >= LIMITE_PEDIDOS:
                 raise ErroFerramenta("parametro_invalido", "Há prévias demais esperando confirmação na plataforma.")
             pedido = Pedido(
@@ -617,8 +632,8 @@ def previas_da_execucao_para_envio(execucao_id, id_usuario):
 def confirmacao_da_execucao(execucao_id, usuario):
     """A prévia mais recente que esta execução deixou esperando o `usuario` (`Confirmacao`, §4.9), ou None.
 
-    O contrato tem uma `confirmacao` por resposta (`RespostaAgente`, §4.6). Se o agente montou mais de uma no
-    mesmo turno, a interface mostra a última; as anteriores continuam valendo e aparecem em `pendentes`.
+    O contrato tem uma `confirmacao` por resposta (`RespostaAgente`, §4.6), por isso `_guardar` não deixa o agente
+    montar uma segunda prévia no mesmo turno da conversa: ela ficaria sem cartão.
     [A FAZER (Marcelo e Isabel, back-end, KAN-60): depois de `rodar_turno`, o orquestrador chama esta função
     com o mesmo `execucao_id` do contexto e põe o resultado em `RespostaAgente.confirmacao` (tipo "confirmacao")]
     """

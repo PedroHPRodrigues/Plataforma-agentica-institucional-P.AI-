@@ -203,7 +203,7 @@ def test_confirmacao_e_so_da_execucao_e_da_pessoa_que_pediu(mundo):
 def test_confirmacao_some_depois_de_confirmar_ou_cancelar_e_decidida_muda_a_situacao(mundo):
     ana = pessoa(mundo, "atendente_n1")
     primeira = preparar(ana, {"execucao_id": "ex-1"})
-    segunda = preparar(ana, {"execucao_id": "ex-1"})
+    segunda = preparar(ana, {"execucao_id": "ex-2"})
     antes = confirmacoes.confirmacao_para_interface(primeira, ana)
     assert confirmacoes.confirmar(primeira, ana)["status"] == "ok"
     assert confirmacoes.cancelar(segunda, ana)["status"] == "ok"
@@ -237,18 +237,31 @@ def test_expira_em_sai_no_horario_de_brasilia(mundo):
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}-03:00", resposta["dados"]["expira_em"])
 
 
-def test_uma_confirmacao_por_resposta_a_mais_recente_da_execucao(mundo):
+def test_segunda_previa_do_mesmo_pedido_e_recusada_e_a_primeira_segue_com_cartao(mundo):
+    """A resposta do turno leva um cartão só: uma segunda prévia ficaria sem cartão para a pessoa confirmar."""
     ana = pessoa(mundo, "atendente_n1")
     assert confirmacoes.confirmacao_da_execucao("ex-1", ana) is None
-    preparar(ana, {"execucao_id": "ex-1"})
-    segunda = preparar(ana, {"execucao_id": "ex-1"})
-    assert confirmacoes.confirmacao_da_execucao("ex-1", ana)["id"] == segunda
+    primeira = preparar(ana, {"execucao_id": "ex-1"})
+    segunda = catalogo.executar(ENVIAR, PEDIDO, ana, AGENTE, {"execucao_id": "ex-1"})
+    assert segunda["status"] == "erro" and segunda["tipo_erro"] == "parametro_invalido"
+    assert segunda["mensagem"] == confirmacoes.MENSAGEM_UMA_PREVIA_POR_PEDIDO
+    assert [c["id"] for c in confirmacoes.confirmacoes_da_execucao("ex-1", ana)] == [primeira]
+    assert confirmacoes.confirmacao_da_execucao("ex-1", ana)["id"] == primeira
     assert confirmacoes.confirmacao_da_execucao(None, ana) is None
+
+
+def test_outro_pedido_pode_montar_previa_enquanto_a_primeira_espera(mundo):
+    ana, outro = pessoa(mundo, "atendente_n1"), pessoa(mundo, "supervisor_atendimento")
+    primeira = preparar(ana, {"execucao_id": "ex-1"})
+    assert preparar(ana, {"execucao_id": "ex-2"}) != primeira  # outra mensagem da pessoa
+    assert preparar(outro, {"execucao_id": "ex-1"}) != primeira  # o mesmo id de execução, outra pessoa
+    confirmacoes.cancelar(primeira, ana)
+    assert preparar(ana, {"execucao_id": "ex-1"})  # a primeira foi decidida: o pedido pode montar outra
 
 
 def test_previa_ja_decidida_e_diferente_de_previa_que_nao_existe(mundo, monkeypatch):
     ana, outro = pessoa(mundo, "atendente_n1"), pessoa(mundo, "supervisor_atendimento")
-    confirmada, descartada = preparar(ana, {"execucao_id": "ex-1"}), preparar(ana, {"execucao_id": "ex-1"})
+    confirmada, descartada = preparar(ana, {"execucao_id": "ex-1"}), preparar(ana, {"execucao_id": "ex-2"})
     confirmacoes.confirmar(confirmada, ana)
     confirmacoes.cancelar(descartada, ana)
     assert confirmacoes.situacao_da_decisao(confirmada, ana) == "aprovada"
