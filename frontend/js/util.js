@@ -30,7 +30,8 @@ export function h(tag, atributos = {}, ...filhos) {
 }
 
 // O modelo escreve **negrito** em Markdown. Só esse trecho vira <strong>; todo o resto continua texto.
-const NEGRITO = /\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g;
+// Sequências de asteriscos coladas (CPF ***.456.789-** mascarado) não abrem nem fecham negrito.
+const NEGRITO = /(?<!\*)\*\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*\*(?!\*)/g;
 
 /** Divide a resposta em pedaços de texto e <strong>, prontos para entrar em h(). Nunca interpreta HTML. */
 export function textoComNegrito(texto) {
