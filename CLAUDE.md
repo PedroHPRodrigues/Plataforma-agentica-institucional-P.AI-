@@ -1,6 +1,6 @@
-# Plataforma Agêntica: Back-end & Dados (BIA1102, PUC-Rio)
+# Plataforma Agêntica: Back-end & Dados
 
-Plataforma agêntica institucional para a empresa. Projeto de faculdade, **só dados sintéticos**.
+Plataforma agêntica institucional para a empresa. **Só dados sintéticos.**
 Esta frente: **Back-end & Dados** (Marcelo + Isabel).
 Prazos: **Sprint 2 em 19/11/2026** (demo ponta a ponta) e **Sprint 3 em 10/12/2026** (refinamento e fechamento).
 
