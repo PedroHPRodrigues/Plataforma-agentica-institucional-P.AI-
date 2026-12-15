@@ -3,6 +3,8 @@
 Este arquivo guarda o que foi decidido nesta integração (segurança, mock, ferramentas, agentes), por quem, por
 quê e onde está no código. Serve a quem chega depois e precisa saber se uma regra é escolha da equipe ou acidente.
 
+> Nota: as menções a arquivos de teste neste registro descrevem o desenvolvimento. O repositório mantém só uma parte desses testes (veja `backend/tests/` e `testes/`); os demais ficam apenas no histórico do Git.
+
 Como ler:
 
 - "Quem" diz de quem foi a decisão. K1 a K12 estão no plano que o Pedro aprovou em 04/12; K13 a K22 vieram da implementação e esperam validação. D1 a D10 e H1 a H5 são do Pedro (H é a sigla das cinco decisões da noite de 11/11 que não estão no PLANO). O1 a O13 foram tomadas pelo orquestrador (o Claude que

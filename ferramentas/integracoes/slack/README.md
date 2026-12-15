@@ -66,8 +66,7 @@ mensagens em memória (canais de exemplo `plantao` e `financeiro` quando não h�
 
 ## Hoje
 
-Conector real pronto, por pessoa. Nos testes, um servidor HTTP local no formato da Web API e do OAuth do Slack
-(`backend/tests/apoio_integracoes_externas.py`). O sistema `slack` de `mock.falhas` derruba a integração na demo.
+Conector real pronto, por pessoa. O sistema `slack` de `mock.falhas` derruba a integração na demo.
 
 Interface: o cartão Slack (conectar com as caixas dos acessos opcionais, permitir mais acessos, desconectar) está na tela
 Conectores, sobre `GET /conectores`.

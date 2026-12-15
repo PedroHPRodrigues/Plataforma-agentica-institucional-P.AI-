@@ -29,7 +29,7 @@ ferramenta que a plataforma libere para a pessoa que está conversando.
 Listar todas as ferramentas não dá poder a ninguém. Para cada pessoa, o catálogo esconde e nega o que o
 cargo dela não libera (nível, área e categoria de dado), e a ferramenta ainda confere o lojista da
 carteira e a janela de dias. Um N1 da cobrança não vê `consultar_transacoes_cliente` mesmo que o agente
-geral a liste, e auditor e admin não executam nada. Isso está nos testes de `backend/tests/test_agente_geral.py`.
+geral a liste, e auditor e admin não executam nada.
 
 ## Regras do prompt
 

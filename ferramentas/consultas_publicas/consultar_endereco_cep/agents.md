@@ -30,4 +30,4 @@ Erros possíveis: `parametro_invalido` (CEP fora do formato), `nao_encontrado` (
   - `apis_publicas` (ver `integracoes/apis_publicas/README.md`): ViaCEP de verdade (`VIACEP_URL`); com `APIS_PUBLICAS_MODO=simulado`, os 3 CEPs fixos de `dados_sinteticos.py`, sem rede
 - Permissão: provisória na ficha em func.py [aqui conectamos com Brenno: níveis e áreas oficiais, KAN-62].
 - Conteúdo de terceiros na saída: sim (`conteudo_terceiros = True`): logradouro e bairro vêm do ViaCEP.
-- Situação: ativa, consulta real ao ViaCEP. Nos testes, para um servidor HTTP local (`backend/tests/apoio_http.py`).
+- Situação: ativa, consulta real ao ViaCEP.

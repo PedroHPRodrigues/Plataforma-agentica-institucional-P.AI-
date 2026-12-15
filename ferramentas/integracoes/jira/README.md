@@ -81,7 +81,6 @@ testes, sem conta nenhuma; toda resposta diz isso em `fonte`. Na demo, quem atri
 
 ## Hoje
 
-Conector real pronto, por pessoa. Nos testes, um servidor HTTP local no formato da API v3 e do OAuth da Atlassian
-(`backend/tests/apoio_integracoes_externas.py`). O sistema `jira` de `mock.falhas` derruba a integração na demo.
+Conector real pronto, por pessoa. O sistema `jira` de `mock.falhas` derruba a integração na demo.
 
 Interface: o cartão Jira (conectar, permitir escrita, desconectar) está na tela Conectores, sobre `GET /conectores`.

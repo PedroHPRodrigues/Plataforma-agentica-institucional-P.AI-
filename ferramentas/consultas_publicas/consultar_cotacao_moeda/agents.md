@@ -34,4 +34,4 @@ Erros possíveis: `parametro_invalido` (moeda fora do formato, moeda que o Banco
 - Datas: no modo real, "hoje" é a data de verdade em Brasília (H17, `ConectorApisPublicas.hoje`), porque a cotação é dado público real; no simulado, é `HOJE_DO_MOCK`. A suíte congela o relógio real no `HOJE_DO_MOCK`. Sábado e domingo são pulados sem chamar a API; dia útil sem boletim (feriado) volta um dia, até 7 dias. Data antes de 1985 é recusada (`DATA_MINIMA_DA_COTACAO`).
 - Permissão: categoria `cambio`, comum a todos os cargos com área (`mock.regras.CATEGORIAS_COMUNS`). [aqui conectamos com Brenno: níveis e áreas oficiais, KAN-62].
 - Conteúdo de terceiros na saída: não (números e o nome da moeda).
-- Situação: ativa, consulta real ao Banco Central. Nos testes, para um servidor HTTP local (`backend/tests/apoio_http.py`).
+- Situação: ativa, consulta real ao Banco Central.

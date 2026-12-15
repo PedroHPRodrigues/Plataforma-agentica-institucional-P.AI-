@@ -41,7 +41,7 @@ do arquivo que o agente entrega, com o `arquivo_id` da resposta da ferramenta.]
 
 ## Hoje
 
-Conector real pronto, testado em pasta temporária (`backend/tests/test_integracoes_anexos.py`). Falta só ligar o
+Conector real pronto. Falta só ligar o
 upload e o download do chat (acima). Com `ANEXOS_MODO=simulado`, os arquivos ficam na memória, com três de exemplo
 por pessoa tirados do mundo do `mock/` (planilhas de indicadores agregados, sem dado de lojista), e o que a pessoa
 entrega some quando a plataforma reinicia.

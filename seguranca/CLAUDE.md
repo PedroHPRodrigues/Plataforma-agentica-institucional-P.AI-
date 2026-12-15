@@ -185,9 +185,8 @@ cargo e as carteiras do diretório. Perfil sem `usa_ferramentas` (Admin, Auditor
 
 ## Como acrescentar
 
-- Perfil novo: uma subclasse de `Usuario` com `pode`, a entrada em `ROLES` e a linha na matriz de
-  `backend/tests/test_seguranca_permissoes.py` (`ESPERADO_ATIVO`, `ESPERADO_INATIVO` e a `fabrica`).
-  `test_perfil_novo_nasce_sem_poder` cobre o padrão fechado.
+- Perfil novo: uma subclasse de `Usuario` com `pode`, a entrada em `ROLES`.
+  O padrão é fechado: o perfil novo nasce sem poder.
 - Área nova: uma subclasse de `Area` com `nome` e `slug`, e a entrada em `AREAS`. Também mexe em `mock/regras.py`
   (veja `mock/CLAUDE.md`). `test_areas_batem_entre_mock_governanca_e_seguranca` pega listas que divergem.
 

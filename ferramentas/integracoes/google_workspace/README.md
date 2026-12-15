@@ -68,8 +68,7 @@ Interface: os cartões Gmail, Google Agenda e Google Drive (conectar, permitir e
 
 ## Hoje
 
-Conector real escrito e testado contra um servidor local falso que imita Calendar, Sheets, Docs, Drive e o login do
-Google (`backend/tests/apoio_escritorio.py`, em loopback). **Não foi possível testar contra o Google de verdade**: não
+Conector real escrito, mas **não foi possível testar contra o Google de verdade**: não
 há conta nem app registrado, e o projeto só usa dado sintético. Quem tiver o app roda, com `MODO_TERMINAL=1`:
 
 `python -m ferramentas.integracoes testar google_workspace`

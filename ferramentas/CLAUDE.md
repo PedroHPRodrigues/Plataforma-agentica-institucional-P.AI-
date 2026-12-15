@@ -58,7 +58,7 @@ modelo continua vendo só o que a pessoa pode usar agora (`catalogo.ler`). Conex
 sozinho deixa desligado e afastado entrarem. Por isso a checagem mora em `diretorio.buscar_usuario`: o terminal
 (`agentes/terminal.py`) e o `montar_acesso` do back-end chamam essa função, e a regra não se repete. Tudo que não for
 `ativo` é negado, e diretório fora do ar levanta `ConnectionError` (não vira "não encontrado"). Decidido com o Pedro em
-12/11, a partir da revisão dos pontos de risco; testes em `test_ferramentas_diretorio.py`.
+12/11, a partir da revisão dos pontos de risco.
 
 ## Arquivos
 
@@ -94,9 +94,8 @@ sozinho deixa desligado e afastado entrarem. Por isso a checagem mora em `direto
   `base.EfeitoIncerto` (pode ter saído), e o `confirmar` diz isso à pessoa. A prévia e o envio usam as mesmas
   regras de texto (`assunto_valido`, `corpo_valido`), e porta, usuário e senha fora do ASCII são configuração inválida.
   O e-mail vai sempre ao destinatário da prévia (não há destino de teste). Teste manual: `python -m ferramentas.email_smtp --testar
-  <endereço>` (com `MODO_TERMINAL=1`). Testes em `test_ferramentas_email_smtp.py`, contra um servidor SMTP em socket
-  local (`backend/tests/apoio_smtp.py`). A suíte inteira aponta para esse servidor (`conftest.py`): nenhum teste
-  manda e-mail para fora.
+  <endereço>` (com `MODO_TERMINAL=1`). Os testes que sobraram em `backend/tests/` apontam para um servidor SMTP local
+  (`backend/tests/apoio_smtp.py`): nenhum teste manda e-mail para fora.
 - `limite_de_envios.py`: teto de e-mails por pessoa (5 em 10 minutos, 20 por dia), em memória, só com código da pessoa e hora.
   `enviar_email` confere na prévia (`exigir`) e reserva a vaga em volta do envio (`reservar`). Decisão K29.
 - `pendencias.py`: lista os marcadores `A FAZER` e `DECIDIR` por pessoa (`python -m ferramentas.pendencias`).
@@ -119,13 +118,13 @@ sozinho deixa desligado e afastado entrarem. Por isso a checagem mora em `direto
   orientação "conecte em Conectores"); `envio_de_email.py` guarda a forma de envio de cada pessoa; `email/smtp_proprio.py` testa
   e guarda o SMTP dela (só servidor público, portas 465, 587 e 2525, 5 tentativas a cada 10 minutos).
   Cada pasta tem o README do sistema; o agente não lê. Terminal: `python -m ferramentas.integracoes estado` e
-  `MODO_TERMINAL=1 python -m ferramentas.integracoes testar <integração>`. Testes em `test_integracoes_*.py`, contra
-  um servidor HTTP local no formato das APIs reais (`backend/tests/apoio_http.py`); a suíte inteira aponta para ele e
-  o `conftest.py` recusa qualquer conexão fora do 127.0.0.1.
+  `MODO_TERMINAL=1 python -m ferramentas.integracoes testar <integração>`. O `backend/tests/conftest.py` recusa
+  qualquer conexão fora do 127.0.0.1.
 - `ruff.toml`: regras de lint só desta pasta.
 
-Testes (todos em `backend/tests/`): `test_ferramentas_*.py`, `test_catalogo_indice.py` e `test_regressao_*.py`.
-Os apoios são `apoio_ferramentas.py`, `apoio_ferramentas_novas.py` e `gabaritos.py`.
+Testes (em `backend/tests/`): só os que cobrem permissão por cargo e carteira (`test_ferramentas_matriz.py` e
+`test_ferramentas_carteira.py`), máscara (`test_ferramentas_mascara.py`) e escrita com confirmação
+(`test_ferramentas_escrita_e_bloqueio.py`). O apoio é `apoio_ferramentas.py`.
 
 ## Vocabulário: o mesmo lojista com quatro nomes
 
@@ -171,7 +170,7 @@ cortada na última palavra, com `…`, até um mínimo de 30 caracteres; só `ar
 mostra as frases inteiras. Medido em 24/11 com todas as integrações ligadas: de 5560 a 5720 caracteres nos 8 cargos com
 ferramenta, com frases de uns 40 caracteres no cargo de 50 ferramentas. Sem o `.env`, 16 ferramentas somem (as de
 integração desligada) e o índice fica menor. Consequência para quem escreve ficha: o começo da primeira frase é o que
-sobrevive ao corte. Decisão F1; testes em `test_catalogo_indice.py`.
+sobrevive ao corte. Decisão F1.
 
 A data de hoje do prompt vem de `catalogo.data_de_hoje()`: no simulado, 15/10/2026 21h (`AGORA_DO_MOCK`); se uma integração
 com relógio (APIs públicas, e-mail, Google, Microsoft) está em modo real, o dia de verdade em Brasília (F3).
@@ -268,8 +267,7 @@ ferramenta nova que devolva `nome_fantasia`, `resumo` de chamado ou texto de men
 - O banco vem de `mock.banco.url_padrao()`: a variável `MOCK_DATABASE_URL` ou o SQLite local em
   `dados_locais/mock.sqlite`. `DATABASE_URL` (banco da plataforma) nunca é lida. Para trocar o banco em código ou
   teste, use `dados_sinteticos.configurar(url_ou_engine)`. O engine é um dicionário global do processo.
-- `func.py` não pode importar `sqlalchemy` nem `mock`. Só a fachada fala com o banco (teste de AST em
-  `test_regressao_contrato.py`).
+- `func.py` não pode importar `sqlalchemy` nem `mock`. Só a fachada fala com o banco.
 
 ## Erros tipados
 
@@ -332,7 +330,7 @@ Exemplo: `listar_acordos_cliente`, que lê dados que o mock já tem.
    O índice (`LER:` vazio) tem teto de `catalogo.LIMITE_DO_INDICE` (5800 caracteres, porque o motor corta cada leitura em
    6000): quando são muitas ferramentas, o catálogo encurta as frases (até 30 caracteres, cortadas na última palavra, com
    `…`) e, se nem assim couber, lista só `area/nome`; `LER: <area>` mostra as frases inteiras. Por isso a primeira
-   frase deve trazer o essencial no começo (`test_catalogo_indice.py` confere os 10 cargos com tudo ligado).
+   frase deve trazer o essencial no começo.
 4. Se o dado ainda não existe no mock: coluna em `mock/modelos.py`, consulta em `mock/consultas.py`, função na
    fachada `dados_sinteticos.py` e, para cada campo de texto novo, uma linha em `mock/regras.py`
    (`CLASSIFICACAO_CAMPOS` se for restrito, `CAMPOS_NAO_RESTRITOS` se for liberado). Veja `mock/CLAUDE.md`.
@@ -343,28 +341,18 @@ Exemplo: `listar_acordos_cliente`, que lê dados que o mock já tem.
 6. Atualize as listas escritas à mão: `ferramentas/<area>/agents.md` (seção "Para quem mantém"),
    `ferramentas/agents.md` (contagem em "Situação hoje") e `ferramentas/integracoes/<sistema>/README.md`.
    Nenhum teste confere essas listas. Elas desatualizam sozinhas.
-7. Testes (em `backend/tests/`):
-   - `gabaritos.py`: constante do nome, entrada em `CAMINHO` e os cargos que alcançam a ferramenta em
-     `FERRAMENTAS_DO_CARGO`, escritos à mão (se a integração dela começa desligada na suíte, em
-     `DESLIGADAS_NA_SUITE` e `EXTERNAS_DO_CARGO`). Sem isso falham
-     `test_ferramentas_ativas_sao_exatamente_as_dos_gabaritos` e `test_toda_ferramenta_ativa_e_alcancada_por_algum_cargo`.
-   - Leitura não libera campo da máscara (`test_ferramentas_campos_liberados.py`): use na saída nomes já
-     classificados em `mock/regras.py` (`texto`, `resumo`, `comentario` para texto livre). E nenhum `agents.md` pode
-     citar ferramenta que quem o lê não alcança (`nomes_vistos_pelo_cargo` nos testes de contrato).
-   - `apoio_ferramentas_novas.py` e `test_ferramentas_novas_matriz.py`: entrar em `NOVAS`,
-     `CARGOS_DA_FERRAMENTA` e `CAMPOS_DE_DADOS`. A matriz testa cargo, escopo, parâmetros, campos e falha do mock.
-   - Casos seus: cargo sem a categoria não vê a ferramenta no índice; lojista fora do escopo e lojista inexistente
-     dão a mesma resposta; sistema fora do ar (`mock.falhas.ligar("core")`) dá `integracao_indisponivel`; o registro
-     não tem argumento nem dado.
+7. Testes (em `backend/tests/`): os que ficaram cobrem cargo, carteira, máscara e escrita com confirmação. Para uma
+   ferramenta nova, vale conferir à mão que cargo sem a categoria não a vê no índice, que lojista fora do escopo e
+   lojista inexistente dão a mesma resposta, que sistema fora do ar (`mock.falhas.ligar("core")`) dá
+   `integracao_indisponivel` e que o registro não tem argumento nem dado.
 8. Agentes: o agente geral lista `catalogo.nomes()` quando o módulo é importado, então a ferramenta aparece nele
    depois de reiniciar. O agente de atendimento tem lista fixa em `FERRAMENTAS_DO_AGENTE` (KAN-55), hoje com 33 das
-   60 (decisão F1/F2). Ferramenta nova precisa entrar nela ou na lista de fora de
-   `test_agente_atendimento_ferramentas.py`; incluir é combinado com o Christopher e o Isack.
+   60 (decisão F1/F2). Incluir uma ferramenta nova nela é combinado com o Christopher e o Isack.
 9. Rode `ruff check .` na raiz e `cd backend && python -m pytest -q`.
 
 Ferramenta de escrita só fica ativa por regra explícita na governança: `ESCRITA_SEM_CONFIRMACAO` (só o
 `solicitar_ferramenta_ausente`, que não tem efeito fora da plataforma) ou `ESCRITA_COM_CONFIRMACAO` (duas fases,
-subclasse de `FerramentaComConfirmacao`). O teste de contrato confere as duas regras.
+subclasse de `FerramentaComConfirmacao`).
 
 ## Escrita em duas fases (`confirmacoes.py`)
 
@@ -406,17 +394,15 @@ Regras que valem para qualquer ferramenta nova em duas fases:
 - Campo de texto que só a prévia devolve (`assunto`, `corpo`), ou que só uma consulta escreve (`aviso`, `orientacao`,
   `explicacao`, datas do período, texto da plataforma e nunca do lojista), vai em `campos_liberados` da ficha da ferramenta, e não
   em `CAMPOS_NAO_RESTRITOS`, que vale para todas. `FerramentaComConfirmacao` já libera `confirmacao_id` e `expira_em`;
-  a subclasse soma os seus. O texto liberado continua passando pela máscara de CPF e cartão. A lista de quem pode
-  liberar o quê é fechada em `backend/tests/test_ferramentas_campos_liberados.py`: ferramenta nova que libere um
-  campo falha lá até alguém editar a lista, e essa edição passa pela revisão do CODEOWNERS.
+  a subclasse soma os seus. O texto liberado continua passando pela máscara de CPF e cartão. Quem libera
+  um campo novo passa pela revisão do CODEOWNERS.
 - A prévia recusa tudo o que a confirmação recusaria, com a mesma frase (a regra que o Enrico cobrou no e-mail). Nas
   escritas no mock, `montar` termina com `escritas_sinteticas.ensaiar(self._gravar, conteudo, usuario)`: a gravação de
   verdade roda com todas as regras e é desfeita. `efetivar` chama o mesmo `_gravar`.
 - `mensagem_feito` é a frase de sucesso da confirmação ("Chamado aberto."); o padrão é "Enviado.".
 - Para criar uma: subclasse de `FerramentaComConfirmacao` com `montar` e `efetivar`, `titulo`, `mensagem_feito` e
   `rotulos_da_previa` (o cartão de confirmação da interface; `texto_do_campo` muda como um campo aparece), nome em
-  `governanca.ESCRITA_COM_CONFIRMACAO`, a linha dela em `gabaritos.FERRAMENTAS_DO_CARGO` e testes como os de
-  `test_ferramentas_enviar_email.py` e `test_ferramentas_escritas_mock.py`.
+  `governanca.ESCRITA_COM_CONFIRMACAO`.
 
 ### Prévias de automação
 
@@ -469,7 +455,6 @@ linha num comentário. Exemplo entre crases, como os de cima, não conta.
 - O texto do marcador nunca leva dado de lojista nem segredo.
 - O catálogo tira os marcadores (e os antigos `[aqui conectamos ...]` e `[preencher ...]`) do texto que vai ao
   modelo. Os antigos migram para o formato novo aos poucos (`--antigos` conta quantos sobram).
-- `test_ferramentas_pendencias.py` acusa marcador fora do formato.
 
 ## O que NÃO fazer
 
@@ -480,7 +465,7 @@ linha num comentário. Exemplo entre crases, como os de cima, não conta.
 - Não ponha conteúdo em log, registro, trajetória ou mensagem de erro: argumentos, dados devolvidos, nome de pessoa
   ou de lojista. Só ids, nome da ferramenta, status e tipo de erro.
 - Não use `date.today()` nem `datetime.now()` para regra de negócio. O "hoje" do mock é `HOJE_DO_MOCK`
-  (O8). Um teste varre o código atrás de `today()`.
+  (O8).
 - Não mascare dentro de `rodar`. `executar` mascara uma vez.
 - Não decida permissão dentro da ferramenta, exceto o escopo de lojista pela governança. Nível, área e categoria são
   da ficha e do cargo.

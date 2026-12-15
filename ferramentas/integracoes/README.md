@@ -80,5 +80,3 @@ testado contra o serviço de verdade (README de cada um).
    `cliente_http.pedir`. Destino que vem do modelo passa por `self.exigir_destino(valor, lista_do_env)`.
 2. `CONECTOR = registrar(SeuConector())` no fim do arquivo e o import em `integracoes/__init__.py`. 
 3. Variáveis novas no `.env.example`, sem valor.
-4. Testes contra um servidor local no formato do serviço real (`backend/tests/apoio_http.py`). O `conftest.py`
-   aponta a suíte para servidores locais e recusa conexão fora do 127.0.0.1.
