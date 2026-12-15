@@ -62,6 +62,7 @@ frontend/
     sessao.js              # token (sessionStorage) e perfil
     util.js                # h() para montar HTML com segurança, formatação
     tema.js                # tema Automático, Claro ou Escuro (a escolha fica no navegador)
+    faixa.js               # faixa de aviso no topo do modo demonstração (some com o back-end real)
     icones.js
     telas/                 # login, painel, perguntaInicio, sugestoesDePergunta, chat, criacao, monitoramento, conectores, dialogo, dialogoConectar, dialogoSmtp, tutoriaisSmtp, componentes,
                            # automacoes (escolhe a visão), automacoesLista, automacaoFormulario, automacaoDetalhe, automacaoPecas (peças e textos comuns)

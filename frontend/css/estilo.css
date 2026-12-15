@@ -154,15 +154,24 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .icone { display: inline-flex; width: 18px; height: 18px; flex: none; }
 .icone svg { width: 100%; height: 100%; }
 
+/* ---------- Faixa de demonstração ---------- */
+:root { --faixa-demo: 0px; scroll-padding-top: var(--faixa-demo); }
+.faixa-demo {
+  position: sticky; top: 0; z-index: 15; padding: 8px 16px;
+  background: var(--acento-100); border-bottom: 1px solid var(--borda-forte); color: var(--texto);
+  font-size: 0.86rem; line-height: 1.4; text-align: center; text-wrap: balance;
+}
+@media (max-width: 640px) { .faixa-demo-detalhe { display: none; } }
+
 /* ---------- Estrutura ---------- */
-.estrutura { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.estrutura { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - var(--faixa-demo)); }
 .lateral {
   background: var(--barra-fundo);
   color: var(--barra-texto);
   border-right: 1px solid var(--borda);
   display: flex; flex-direction: column; gap: 6px;
   padding: 20px 12px;
-  position: sticky; top: 0; height: 100vh;
+  position: sticky; top: 0; height: calc(100vh - var(--faixa-demo));
 }
 .logo { display: flex; align-items: center; gap: 11px; padding: 0 10px 18px; color: var(--texto); text-decoration: none; }
 .logo-marca { width: 34px; height: 34px; flex: none; }
@@ -217,7 +226,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .seletor-tema button[aria-pressed="true"] { background: var(--superficie); color: var(--texto); box-shadow: 0 0 0 1px var(--borda); }
 .seletor-tema svg { width: 16px; height: 16px; }
 
-.principal { min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+.principal { min-width: 0; display: flex; flex-direction: column; height: calc(100vh - var(--faixa-demo)); overflow-y: auto; }
 .conteudo { padding: 28px 32px 48px; max-width: 1240px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 .cabecalho-tela { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .cabecalho-tela .sub { color: var(--texto-2); margin-top: 4px; }
@@ -296,7 +305,7 @@ textarea.entrada { resize: vertical; min-height: 96px; }
 .mono { font-family: var(--mono); font-size: 0.85em; }
 
 /* ---------- Login ---------- */
-.login { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
+.login { min-height: calc(100vh - var(--faixa-demo)); display: grid; grid-template-columns: 1.05fr 1fr; }
 /* Painel petróleo, igual nos dois temas para o coral da marca ter contraste. Os anéis ecoam o miolo do logo. */
 .login-marca {
   --anel: rgba(255, 255, 255, 0.07);
@@ -847,7 +856,7 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .mais-painel a { flex: none; flex-direction: row; justify-content: flex-start; gap: 11px; padding: 10px 12px; font-size: 0.9rem; text-align: left; }
   .conteudo { padding: 20px 16px 40px; }
   .aviso-limite { padding: 10px 16px; }
-  .chat { grid-template-columns: minmax(0, 1fr); height: auto; min-height: calc(100vh - 110px); }
+  .chat { grid-template-columns: minmax(0, 1fr); height: auto; min-height: calc(100vh - 110px - var(--faixa-demo)); }
   .chat-lista { display: none; }
   .chat.sem-conversa .chat-lista { display: flex; }
   .chat.sem-conversa .chat-area { display: none; }
